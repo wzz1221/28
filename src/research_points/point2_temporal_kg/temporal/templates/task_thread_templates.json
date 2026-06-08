@@ -1,0 +1,449 @@
+{
+  "metadata": {
+    "template_version": "point2_thread_templates_v2",
+    "time_semantics": {
+      "flow_timing": "任务流程编排时间，用于步骤排序和计划窗口",
+      "qos_binding": "Point1场景化名义基线与业务验收阈值，不与流程时间强制相等"
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "coop_recon",
+      "task_name_zh": "协同侦察",
+      "thread_id": "thread_coop_recon_main",
+      "thread_name": "Recon Find-Fix-Track-Assess",
+      "stages": [
+        {
+          "stage_id": "find",
+          "stage_name": "Find",
+          "steps": [
+            {
+              "task_id": "coop_recon",
+              "thread_id": "thread_coop_recon_main",
+              "stage_id": "find",
+              "step_id": "recon_find_command",
+              "msg_id": "msg_M_command_recon",
+              "depends_on": [],
+              "precedes": ["recon_find_sigint"],
+              "receiver_role": "isr",
+              "sender_role": "command",
+              "default_relative_offset_ms": 0,
+              "duration_hint_ms": 1500,
+              "repeat_interval_ms": 60000,
+              "valid_duration_ms": 60000,
+              "can_run_parallel": false
+            },
+            {
+              "task_id": "coop_recon",
+              "thread_id": "thread_coop_recon_main",
+              "stage_id": "find",
+              "step_id": "recon_find_sigint",
+              "msg_id": "msg_Q_sigint",
+              "depends_on": ["recon_find_command"],
+              "precedes": ["recon_fix_sigint"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 1500,
+              "duration_hint_ms": 6500,
+              "repeat_interval_ms": 10000,
+              "valid_duration_ms": 10000,
+              "can_run_parallel": false
+            }
+          ]
+        },
+        {
+          "stage_id": "fix",
+          "stage_name": "Fix",
+          "steps": [
+            {
+              "task_id": "coop_recon",
+              "thread_id": "thread_coop_recon_main",
+              "stage_id": "fix",
+              "step_id": "recon_fix_sigint",
+              "msg_id": "msg_Q_sigint",
+              "depends_on": ["recon_find_sigint"],
+              "precedes": ["recon_track_image", "recon_track_video", "recon_track_audio"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 8000,
+              "duration_hint_ms": 6500,
+              "repeat_interval_ms": 10000,
+              "valid_duration_ms": 10000,
+              "can_run_parallel": false
+            }
+          ]
+        },
+        {
+          "stage_id": "track",
+          "stage_name": "Track",
+          "steps": [
+            {
+              "task_id": "coop_recon",
+              "thread_id": "thread_coop_recon_main",
+              "stage_id": "track",
+              "step_id": "recon_track_image",
+              "msg_id": "msg_P_image",
+              "depends_on": ["recon_fix_sigint"],
+              "precedes": ["recon_assess_status"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 14500,
+              "duration_hint_ms": 3000,
+              "repeat_interval_ms": 30000,
+              "valid_duration_ms": 30000,
+              "can_run_parallel": true
+            },
+            {
+              "task_id": "coop_recon",
+              "thread_id": "thread_coop_recon_main",
+              "stage_id": "track",
+              "step_id": "recon_track_video",
+              "msg_id": "msg_P_video",
+              "depends_on": ["recon_fix_sigint"],
+              "precedes": ["recon_assess_status"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 14500,
+              "duration_hint_ms": 1000,
+              "repeat_interval_ms": 5000,
+              "valid_duration_ms": 5000,
+              "can_run_parallel": true
+            },
+            {
+              "task_id": "coop_recon",
+              "thread_id": "thread_coop_recon_main",
+              "stage_id": "track",
+              "step_id": "recon_track_audio",
+              "msg_id": "msg_P_audio",
+              "depends_on": ["recon_fix_sigint"],
+              "precedes": ["recon_assess_status"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 14500,
+              "duration_hint_ms": 1000,
+              "repeat_interval_ms": 5000,
+              "valid_duration_ms": 5000,
+              "can_run_parallel": true
+            }
+          ]
+        },
+        {
+          "stage_id": "assess",
+          "stage_name": "Assess",
+          "steps": [
+            {
+              "task_id": "coop_recon",
+              "thread_id": "thread_coop_recon_main",
+              "stage_id": "assess",
+              "step_id": "recon_assess_status",
+              "msg_id": "msg_C_status_recon",
+              "depends_on": ["recon_track_image", "recon_track_video", "recon_track_audio"],
+              "precedes": [],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 17500,
+              "duration_hint_ms": 3250,
+              "repeat_interval_ms": 5000,
+              "valid_duration_ms": 5000,
+              "can_run_parallel": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "coop_strike",
+      "task_name_zh": "协同打击",
+      "thread_id": "thread_coop_strike_main",
+      "thread_name": "Strike Find-Fix-Target-Engage-Assess",
+      "stages": [
+        {
+          "stage_id": "find",
+          "stage_name": "Find",
+          "steps": [
+            {
+              "task_id": "coop_strike",
+              "thread_id": "thread_coop_strike_main",
+              "stage_id": "find",
+              "step_id": "strike_find_command",
+              "msg_id": "msg_N_command_strike",
+              "depends_on": [],
+              "precedes": ["strike_find_intel"],
+              "receiver_role": "strike",
+              "sender_role": "command",
+              "default_relative_offset_ms": 0,
+              "duration_hint_ms": 1500,
+              "repeat_interval_ms": 30000,
+              "valid_duration_ms": 30000,
+              "can_run_parallel": false
+            },
+            {
+              "task_id": "coop_strike",
+              "thread_id": "thread_coop_strike_main",
+              "stage_id": "find",
+              "step_id": "strike_find_intel",
+              "msg_id": "msg_T_strike_intel",
+              "depends_on": ["strike_find_command"],
+              "precedes": ["strike_fix_intel"],
+              "receiver_role": "command",
+              "sender_role": "strike",
+              "default_relative_offset_ms": 1500,
+              "duration_hint_ms": 1500,
+              "repeat_interval_ms": 20000,
+              "valid_duration_ms": 20000,
+              "can_run_parallel": false
+            }
+          ]
+        },
+        {
+          "stage_id": "fix",
+          "stage_name": "Fix",
+          "steps": [
+            {
+              "task_id": "coop_strike",
+              "thread_id": "thread_coop_strike_main",
+              "stage_id": "fix",
+              "step_id": "strike_fix_intel",
+              "msg_id": "msg_T_strike_intel",
+              "depends_on": ["strike_find_intel"],
+              "precedes": ["strike_target_intel", "strike_target_engagement"],
+              "receiver_role": "command",
+              "sender_role": "strike",
+              "default_relative_offset_ms": 3000,
+              "duration_hint_ms": 1500,
+              "repeat_interval_ms": 20000,
+              "valid_duration_ms": 20000,
+              "can_run_parallel": false
+            }
+          ]
+        },
+        {
+          "stage_id": "target",
+          "stage_name": "Target",
+          "steps": [
+            {
+              "task_id": "coop_strike",
+              "thread_id": "thread_coop_strike_main",
+              "stage_id": "target",
+              "step_id": "strike_target_intel",
+              "msg_id": "msg_T_strike_intel",
+              "depends_on": ["strike_fix_intel"],
+              "precedes": ["strike_engage_execution"],
+              "receiver_role": "strike",
+              "sender_role": "command",
+              "default_relative_offset_ms": 4500,
+              "duration_hint_ms": 1500,
+              "repeat_interval_ms": 20000,
+              "valid_duration_ms": 20000,
+              "can_run_parallel": true
+            },
+            {
+              "task_id": "coop_strike",
+              "thread_id": "thread_coop_strike_main",
+              "stage_id": "target",
+              "step_id": "strike_target_engagement",
+              "msg_id": "msg_E_engagement",
+              "depends_on": ["strike_fix_intel"],
+              "precedes": ["strike_engage_execution"],
+              "receiver_role": "strike",
+              "sender_role": "command",
+              "default_relative_offset_ms": 4500,
+              "duration_hint_ms": 750,
+              "repeat_interval_ms": 5000,
+              "valid_duration_ms": 5000,
+              "can_run_parallel": true
+            }
+          ]
+        },
+        {
+          "stage_id": "engage",
+          "stage_name": "Engage",
+          "steps": [
+            {
+              "task_id": "coop_strike",
+              "thread_id": "thread_coop_strike_main",
+              "stage_id": "engage",
+              "step_id": "strike_engage_execution",
+              "msg_id": "msg_E_engagement",
+              "depends_on": ["strike_target_intel", "strike_target_engagement"],
+              "precedes": ["strike_assess_status"],
+              "receiver_role": "command",
+              "sender_role": "strike",
+              "default_relative_offset_ms": 6000,
+              "duration_hint_ms": 750,
+              "repeat_interval_ms": 5000,
+              "valid_duration_ms": 5000,
+              "can_run_parallel": false
+            }
+          ]
+        },
+        {
+          "stage_id": "assess",
+          "stage_name": "Assess",
+          "steps": [
+            {
+              "task_id": "coop_strike",
+              "thread_id": "thread_coop_strike_main",
+              "stage_id": "assess",
+              "step_id": "strike_assess_status",
+              "msg_id": "msg_C_status_strike",
+              "depends_on": ["strike_engage_execution"],
+              "precedes": [],
+              "receiver_role": "command",
+              "sender_role": "strike",
+              "default_relative_offset_ms": 6750,
+              "duration_hint_ms": 3250,
+              "repeat_interval_ms": 5000,
+              "valid_duration_ms": 5000,
+              "can_run_parallel": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "coop_positioning",
+      "task_name_zh": "协同定位",
+      "thread_id": "thread_coop_positioning_main",
+      "thread_name": "Positioning Find-Fix-Track-Assess",
+      "stages": [
+        {
+          "stage_id": "find",
+          "stage_name": "Find",
+          "steps": [
+            {
+              "task_id": "coop_positioning",
+              "thread_id": "thread_coop_positioning_main",
+              "stage_id": "find",
+              "step_id": "position_find_command",
+              "msg_id": "msg_V_command_positioning",
+              "depends_on": [],
+              "precedes": ["position_find_surveillance"],
+              "receiver_role": "isr",
+              "sender_role": "command",
+              "default_relative_offset_ms": 0,
+              "duration_hint_ms": 1500,
+              "repeat_interval_ms": 60000,
+              "valid_duration_ms": 60000,
+              "can_run_parallel": false
+            },
+            {
+              "task_id": "coop_positioning",
+              "thread_id": "thread_coop_positioning_main",
+              "stage_id": "find",
+              "step_id": "position_find_surveillance",
+              "msg_id": "msg_K_surveillance_intel",
+              "depends_on": ["position_find_command"],
+              "precedes": ["position_fix_surveillance", "position_fix_location"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 1500,
+              "duration_hint_ms": 9000,
+              "repeat_interval_ms": 15000,
+              "valid_duration_ms": 15000,
+              "can_run_parallel": false
+            }
+          ]
+        },
+        {
+          "stage_id": "fix",
+          "stage_name": "Fix",
+          "steps": [
+            {
+              "task_id": "coop_positioning",
+              "thread_id": "thread_coop_positioning_main",
+              "stage_id": "fix",
+              "step_id": "position_fix_surveillance",
+              "msg_id": "msg_K_surveillance_intel",
+              "depends_on": ["position_find_surveillance"],
+              "precedes": ["position_track_surveillance", "position_track_location"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 10500,
+              "duration_hint_ms": 9000,
+              "repeat_interval_ms": 15000,
+              "valid_duration_ms": 15000,
+              "can_run_parallel": false
+            },
+            {
+              "task_id": "coop_positioning",
+              "thread_id": "thread_coop_positioning_main",
+              "stage_id": "fix",
+              "step_id": "position_fix_location",
+              "msg_id": "msg_L_positioning",
+              "depends_on": ["position_find_surveillance"],
+              "precedes": ["position_track_surveillance", "position_track_location"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 10500,
+              "duration_hint_ms": 1750,
+              "repeat_interval_ms": 2000,
+              "valid_duration_ms": 2000,
+              "can_run_parallel": true
+            }
+          ]
+        },
+        {
+          "stage_id": "track",
+          "stage_name": "Track",
+          "steps": [
+            {
+              "task_id": "coop_positioning",
+              "thread_id": "thread_coop_positioning_main",
+              "stage_id": "track",
+              "step_id": "position_track_surveillance",
+              "msg_id": "msg_K_surveillance_intel",
+              "depends_on": ["position_fix_surveillance", "position_fix_location"],
+              "precedes": ["position_assess_status"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 19500,
+              "duration_hint_ms": 9000,
+              "repeat_interval_ms": 15000,
+              "valid_duration_ms": 15000,
+              "can_run_parallel": true
+            },
+            {
+              "task_id": "coop_positioning",
+              "thread_id": "thread_coop_positioning_main",
+              "stage_id": "track",
+              "step_id": "position_track_location",
+              "msg_id": "msg_L_positioning",
+              "depends_on": ["position_fix_surveillance", "position_fix_location"],
+              "precedes": ["position_assess_status"],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 19500,
+              "duration_hint_ms": 1750,
+              "repeat_interval_ms": 2000,
+              "valid_duration_ms": 2000,
+              "can_run_parallel": true
+            }
+          ]
+        },
+        {
+          "stage_id": "assess",
+          "stage_name": "Assess",
+          "steps": [
+            {
+              "task_id": "coop_positioning",
+              "thread_id": "thread_coop_positioning_main",
+              "stage_id": "assess",
+              "step_id": "position_assess_status",
+              "msg_id": "msg_C_status_positioning",
+              "depends_on": ["position_track_surveillance", "position_track_location"],
+              "precedes": [],
+              "receiver_role": "command",
+              "sender_role": "isr",
+              "default_relative_offset_ms": 28500,
+              "duration_hint_ms": 3250,
+              "repeat_interval_ms": 5000,
+              "valid_duration_ms": 5000,
+              "can_run_parallel": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+from research_points.point1_task_understanding.scenario.analyze_unmanned_kg import *

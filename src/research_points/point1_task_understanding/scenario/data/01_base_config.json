@@ -1,0 +1,548 @@
+{
+  "metadata": {
+    "config_name": "cross_domain_unmanned_network_base_config",
+    "config_version": "v1",
+    "description_zh": "跨域无人网络基础静态知识配置。只保留指控链、情报链、武协链三类链路",
+    "node_count_target": 200,
+    "task_types": [
+      "coop_recon",
+      "coop_strike",
+      "coop_positioning"
+    ],
+    "link_types": [
+      "c2_link",
+      "intel_link",
+      "weapon_link"
+    ]
+  },
+  "tasks": {
+    "coop_recon": {
+      "name_zh": "协同侦察",
+      "name_en": "Cooperative Reconnaissance",
+      "description_zh": "多平台协同完成区域侦察、目标发现、图像/视频/技侦情报回传与状态上报。",
+      "required_messages": [
+        "msg_M_command_recon",
+        "msg_Q_sigint",
+        "msg_P_image",
+        "msg_P_video",
+        "msg_P_audio",
+        "msg_C_status_recon"
+      ]
+    },
+    "coop_strike": {
+      "name_zh": "协同打击",
+      "name_en": "Cooperative Strike",
+      "description_zh": "指控节点、侦察节点与打击节点协同完成目标情报分发、打击命令下达和交战协同。",
+      "required_messages": [
+        "msg_N_command_strike",
+        "msg_T_strike_intel",
+        "msg_E_engagement",
+        "msg_C_status_strike"
+      ]
+    },
+    "coop_positioning": {
+      "name_zh": "协同定位",
+      "name_en": "Cooperative Positioning",
+      "description_zh": "多平台协同完成目标/平台定位监视、位置情报共享与状态上报。",
+      "required_messages": [
+        "msg_V_command_positioning",
+        "msg_K_surveillance_intel",
+        "msg_L_positioning",
+        "msg_C_status_positioning"
+      ]
+    }
+  },
+  "links": {
+    "c2_link": {
+      "name_zh": "指控链",
+      "name_en": "Command and Control Link",
+      "category": "command_control",
+      "description_zh": "承载任务命令、平台状态、控制与回报类消息。"
+    },
+    "intel_link": {
+      "name_zh": "情报链",
+      "name_en": "Intelligence Link",
+      "category": "intelligence",
+      "description_zh": "承载侦察、监视、定位、目标情报等感知与情报类消息。"
+    },
+    "weapon_link": {
+      "name_zh": "武协链",
+      "name_en": "Weapon Coordination Link",
+      "category": "weapon_coordination",
+      "description_zh": "承载目标指示、交战协同、火力协同等打击协同类消息。"
+    }
+  },
+  "sensors": {
+    "eo_camera": {
+      "name_zh": "光电摄像头",
+      "name_en": "EO Camera"
+    },
+    "sar_radar": {
+      "name_zh": "合成孔径雷达",
+      "name_en": "SAR Radar"
+    },
+    "sigint_sensor": {
+      "name_zh": "信号情报传感器",
+      "name_en": "SIGINT Sensor"
+    },
+    "laser_designator": {
+      "name_zh": "激光指示器",
+      "name_en": "Laser Designator"
+    },
+    "ew_sensor": {
+      "name_zh": "电子战传感器",
+      "name_en": "EW Sensor"
+    },
+    "relay_antenna": {
+      "name_zh": "中继天线",
+      "name_en": "Relay Antenna"
+    },
+    "c2_terminal": {
+      "name_zh": "指控终端",
+      "name_en": "C2 Terminal"
+    },
+    "situation_display": {
+      "name_zh": "态势显示器",
+      "name_en": "Situation Display"
+    },
+    "ground_radar": {
+      "name_zh": "地面雷达",
+      "name_en": "Ground Radar"
+    },
+    "acoustic_sensor": {
+      "name_zh": "声学传感器",
+      "name_en": "Acoustic Sensor"
+    },
+    "fire_control_radar": {
+      "name_zh": "火控雷达",
+      "name_en": "Fire Control Radar"
+    }
+  },
+  "messages": {
+    "msg_M_command_recon": {
+      "code": "M",
+      "name_zh": "命令消息(侦察)",
+      "name_en": "Command Message (Recon)",
+      "task": "coop_recon",
+      "description_zh": "指控节点向侦察/电子战/中继节点下达协同侦察任务。"
+    },
+    "msg_Q_sigint": {
+      "code": "Q",
+      "name_zh": "技侦情报消息",
+      "name_en": "SIGINT Message",
+      "task": "coop_recon",
+      "description_zh": "由具备信号侦察或电子战感知能力的平台产生的技术侦察情报。"
+    },
+    "msg_P_image": {
+      "code": "P",
+      "name_zh": "图像消息",
+      "name_en": "Image Message",
+      "task": "coop_recon",
+      "description_zh": "由光电、SAR 或地面雷达等侦察载荷产生的图像/成像类情报。"
+    },
+    "msg_P_video": {
+      "code": "P",
+      "name_zh": "视频消息",
+      "name_en": "Video Message",
+      "task": "coop_recon",
+      "description_zh": "由光电摄像头产生的连续视频侦察情报。"
+    },
+    "msg_P_audio": {
+      "code": "P",
+      "name_zh": "语音消息",
+      "name_en": "Audio Message",
+      "task": "coop_recon",
+      "description_zh": "由声学传感器产生的音频/声学侦察信息。"
+    },
+    "msg_C_status_recon": {
+      "code": "C",
+      "name_zh": "状态消息(侦察)",
+      "name_en": "Status Message (Recon)",
+      "task": "coop_recon",
+      "description_zh": "协同侦察过程中的平台状态、任务进度、链路状态等回报。"
+    },
+    "msg_N_command_strike": {
+      "code": "N",
+      "name_zh": "命令消息(打击)",
+      "name_en": "Command Message (Strike)",
+      "task": "coop_strike",
+      "description_zh": "指控节点向打击平台下达打击任务或火力协同指令。"
+    },
+    "msg_T_strike_intel": {
+      "code": "T",
+      "name_zh": "打击情报消息",
+      "name_en": "Strike Intel Message",
+      "task": "coop_strike",
+      "description_zh": "面向打击任务的目标信息、目标确认、威胁态势或经指控节点整编后的目标情报。"
+    },
+    "msg_E_engagement": {
+      "code": "E",
+      "name_zh": "交战协同消息",
+      "name_en": "Engagement Coordination Message",
+      "task": "coop_strike",
+      "description_zh": "打击平台与指控节点之间的交战协同、目标指示、火力协调与效果回报。"
+    },
+    "msg_C_status_strike": {
+      "code": "C",
+      "name_zh": "状态消息(打击)",
+      "name_en": "Status Message (Strike)",
+      "task": "coop_strike",
+      "description_zh": "协同打击过程中的平台状态、武器状态、任务执行状态与链路状态回报。"
+    },
+    "msg_V_command_positioning": {
+      "code": "V",
+      "name_zh": "命令消息(定位)",
+      "name_en": "Command Message (Positioning)",
+      "task": "coop_positioning",
+      "description_zh": "指控节点向定位/监视节点下达协同定位任务。"
+    },
+    "msg_K_surveillance_intel": {
+      "code": "K",
+      "name_zh": "监视情报消息",
+      "name_en": "Surveillance Intel Message",
+      "task": "coop_positioning",
+      "description_zh": "面向定位任务的持续监视、目标跟踪或区域态势情报。"
+    },
+    "msg_L_positioning": {
+      "code": "L",
+      "name_zh": "定位监视消息",
+      "name_en": "Positioning Surveillance Message",
+      "task": "coop_positioning",
+      "description_zh": "目标/平台定位、方位、轨迹或位置确认类监视消息。"
+    },
+    "msg_C_status_positioning": {
+      "code": "C",
+      "name_zh": "状态消息(定位)",
+      "name_en": "Status Message (Positioning)",
+      "task": "coop_positioning",
+      "description_zh": "协同定位过程中的平台状态、定位任务进展、观测质量与链路状态回报。"
+    }
+  },
+  "platform_types": {
+    "uav_isr": {
+      "name_zh": "侦察无人机",
+      "name_en": "ISR UAV",
+      "platform_class": "UAV",
+      "domain": "air",
+      "role": "isr",
+      "sensors": [
+        "eo_camera",
+        "sar_radar",
+        "sigint_sensor",
+        "acoustic_sensor"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link"
+      ],
+      "supported_tasks": [
+        "coop_recon",
+        "coop_positioning"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_Q_sigint",
+          "msg_P_image",
+          "msg_P_video",
+          "msg_P_audio",
+          "msg_C_status_recon",
+          "msg_K_surveillance_intel",
+          "msg_L_positioning",
+          "msg_C_status_positioning"
+        ],
+        "can_rx_messages": [
+          "msg_M_command_recon",
+          "msg_V_command_positioning"
+        ],
+        "can_relay_messages": []
+      }
+    },
+    "uav_strike": {
+      "name_zh": "打击无人机",
+      "name_en": "Strike UAV",
+      "platform_class": "UAV",
+      "domain": "air",
+      "role": "strike",
+      "sensors": [
+        "eo_camera",
+        "laser_designator"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link",
+        "weapon_link"
+      ],
+      "supported_tasks": [
+        "coop_strike"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_E_engagement",
+          "msg_C_status_strike"
+        ],
+        "can_rx_messages": [
+          "msg_N_command_strike",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike"
+        ],
+        "can_relay_messages": []
+      }
+    },
+    "uav_ew": {
+      "name_zh": "电子战无人机",
+      "name_en": "EW UAV",
+      "platform_class": "UAV",
+      "domain": "air",
+      "role": "ew",
+      "sensors": [
+        "ew_sensor",
+        "sigint_sensor"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link"
+      ],
+      "supported_tasks": [
+        "coop_recon",
+        "coop_positioning"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_Q_sigint",
+          "msg_C_status_recon",
+          "msg_K_surveillance_intel",
+          "msg_C_status_positioning"
+        ],
+        "can_rx_messages": [
+          "msg_M_command_recon",
+          "msg_V_command_positioning"
+        ],
+        "can_relay_messages": []
+      }
+    },
+    "uav_relay": {
+      "name_zh": "中继无人机",
+      "name_en": "Relay UAV",
+      "platform_class": "UAV",
+      "domain": "air",
+      "role": "relay",
+      "sensors": [
+        "relay_antenna"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link",
+        "weapon_link"
+      ],
+      "supported_tasks": [
+        "coop_recon",
+        "coop_strike",
+        "coop_positioning"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_C_status_recon",
+          "msg_C_status_strike",
+          "msg_C_status_positioning"
+        ],
+        "can_rx_messages": [
+          "msg_M_command_recon",
+          "msg_Q_sigint",
+          "msg_P_image",
+          "msg_P_video",
+          "msg_P_audio",
+          "msg_C_status_recon",
+          "msg_N_command_strike",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike",
+          "msg_V_command_positioning",
+          "msg_K_surveillance_intel",
+          "msg_L_positioning",
+          "msg_C_status_positioning"
+        ],
+        "can_relay_messages": [
+          "msg_M_command_recon",
+          "msg_Q_sigint",
+          "msg_P_image",
+          "msg_P_video",
+          "msg_P_audio",
+          "msg_C_status_recon",
+          "msg_N_command_strike",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike",
+          "msg_V_command_positioning",
+          "msg_K_surveillance_intel",
+          "msg_L_positioning",
+          "msg_C_status_positioning"
+        ]
+      }
+    },
+    "uav_command": {
+      "name_zh": "指控无人机",
+      "name_en": "Command UAV",
+      "platform_class": "UAV",
+      "domain": "air",
+      "role": "command",
+      "sensors": [
+        "c2_terminal",
+        "situation_display"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link",
+        "weapon_link"
+      ],
+      "supported_tasks": [
+        "coop_recon",
+        "coop_strike",
+        "coop_positioning"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_M_command_recon",
+          "msg_C_status_recon",
+          "msg_N_command_strike",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike",
+          "msg_V_command_positioning",
+          "msg_C_status_positioning"
+        ],
+        "can_rx_messages": [
+          "msg_Q_sigint",
+          "msg_P_image",
+          "msg_P_video",
+          "msg_P_audio",
+          "msg_C_status_recon",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike",
+          "msg_K_surveillance_intel",
+          "msg_L_positioning",
+          "msg_C_status_positioning"
+        ],
+        "can_relay_messages": []
+      }
+    },
+    "ugv_isr": {
+      "name_zh": "侦察无人车",
+      "name_en": "ISR UGV",
+      "platform_class": "UGV",
+      "domain": "land",
+      "role": "isr",
+      "sensors": [
+        "eo_camera",
+        "ground_radar",
+        "acoustic_sensor",
+        "sigint_sensor"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link"
+      ],
+      "supported_tasks": [
+        "coop_recon",
+        "coop_positioning"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_Q_sigint",
+          "msg_P_image",
+          "msg_P_video",
+          "msg_P_audio",
+          "msg_C_status_recon",
+          "msg_K_surveillance_intel",
+          "msg_L_positioning",
+          "msg_C_status_positioning"
+        ],
+        "can_rx_messages": [
+          "msg_M_command_recon",
+          "msg_V_command_positioning"
+        ],
+        "can_relay_messages": []
+      }
+    },
+    "ugv_strike": {
+      "name_zh": "打击无人车",
+      "name_en": "Strike UGV",
+      "platform_class": "UGV",
+      "domain": "land",
+      "role": "strike",
+      "sensors": [
+        "eo_camera",
+        "fire_control_radar"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link",
+        "weapon_link"
+      ],
+      "supported_tasks": [
+        "coop_strike"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_E_engagement",
+          "msg_C_status_strike"
+        ],
+        "can_rx_messages": [
+          "msg_N_command_strike",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike"
+        ],
+        "can_relay_messages": []
+      }
+    },
+    "ugv_command": {
+      "name_zh": "指控无人车",
+      "name_en": "Command UGV",
+      "platform_class": "UGV",
+      "domain": "land",
+      "role": "command",
+      "sensors": [
+        "c2_terminal",
+        "situation_display"
+      ],
+      "links": [
+        "c2_link",
+        "intel_link",
+        "weapon_link"
+      ],
+      "supported_tasks": [
+        "coop_recon",
+        "coop_strike",
+        "coop_positioning"
+      ],
+      "message_capabilities": {
+        "can_tx_messages": [
+          "msg_M_command_recon",
+          "msg_C_status_recon",
+          "msg_N_command_strike",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike",
+          "msg_V_command_positioning",
+          "msg_C_status_positioning"
+        ],
+        "can_rx_messages": [
+          "msg_Q_sigint",
+          "msg_P_image",
+          "msg_P_video",
+          "msg_P_audio",
+          "msg_C_status_recon",
+          "msg_T_strike_intel",
+          "msg_E_engagement",
+          "msg_C_status_strike",
+          "msg_K_surveillance_intel",
+          "msg_L_positioning",
+          "msg_C_status_positioning"
+        ],
+        "can_relay_messages": []
+      }
+    }
+  }
+}

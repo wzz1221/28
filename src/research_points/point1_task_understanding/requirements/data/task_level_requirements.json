@@ -1,0 +1,44 @@
+{
+  "coop_recon": {
+    "air": {
+      "total_bandwidth_bps": 1292.0,
+      "max_latency_ms": 6500.0,
+      "min_reliability": 0.9,
+      "message_count": 6
+    },
+    "land": {
+      "total_bandwidth_bps": 1080.57,
+      "max_latency_ms": 13000.0,
+      "min_reliability": 0.85,
+      "message_count": 6
+    }
+  },
+  "coop_strike": {
+    "air": {
+      "total_bandwidth_bps": 1925.6,
+      "max_latency_ms": 3250.0,
+      "min_reliability": 0.9975,
+      "message_count": 4
+    },
+    "land": {
+      "total_bandwidth_bps": 1223.2,
+      "max_latency_ms": 6500.0,
+      "min_reliability": 0.999271,
+      "message_count": 4
+    }
+  },
+  "coop_positioning": {
+    "air": {
+      "total_bandwidth_bps": 1522.4,
+      "max_latency_ms": 9000.0,
+      "min_reliability": 0.9951,
+      "message_count": 4
+    },
+    "land": {
+      "total_bandwidth_bps": 888.57,
+      "max_latency_ms": 18000.0,
+      "min_reliability": 0.998272,
+      "message_count": 4
+    }
+  }
+}

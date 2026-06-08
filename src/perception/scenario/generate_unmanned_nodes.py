@@ -1,0 +1,1 @@
+from research_points.point1_task_understanding.scenario.generate_unmanned_nodes import *

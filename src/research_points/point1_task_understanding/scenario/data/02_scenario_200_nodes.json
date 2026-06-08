@@ -1,0 +1,3087 @@
+{
+  "metadata": {
+    "scenario_name": "cross_domain_unmanned_network_200_nodes",
+    "snapshot_type": "legacy_snapshot",
+    "snapshot_version": "v1",
+    "seed": null,
+    "description_zh": "200个无人节点实例配置。节点实例只保留类型引用、位置、区域和状态；传感器、链路和消息能力不在节点中重复展开",
+    "coordinate_system": "local_3d_meter_grid",
+    "node_count": 200
+  },
+  "regions": {
+    "A": {
+      "name_zh": "A区",
+      "bounds": {
+        "x": [
+          0,
+          50
+        ],
+        "y": [
+          0,
+          50
+        ],
+        "z": [
+          0,
+          100
+        ]
+      },
+      "description_zh": "西南区域"
+    },
+    "B": {
+      "name_zh": "B区",
+      "bounds": {
+        "x": [
+          50,
+          100
+        ],
+        "y": [
+          0,
+          50
+        ],
+        "z": [
+          0,
+          100
+        ]
+      },
+      "description_zh": "东南区域"
+    },
+    "C": {
+      "name_zh": "C区",
+      "bounds": {
+        "x": [
+          0,
+          50
+        ],
+        "y": [
+          50,
+          100
+        ],
+        "z": [
+          0,
+          100
+        ]
+      },
+      "description_zh": "西北区域"
+    },
+    "D": {
+      "name_zh": "D区",
+      "bounds": {
+        "x": [
+          50,
+          100
+        ],
+        "y": [
+          50,
+          100
+        ],
+        "z": [
+          0,
+          100
+        ]
+      },
+      "description_zh": "东北区域"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "N000",
+      "original_id": 0,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 72.45,
+        "y": 38.43,
+        "z": 13.45
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N001",
+      "original_id": 1,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 77.32,
+        "y": 73.53,
+        "z": 27.96
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N002",
+      "original_id": 2,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 57.76,
+        "y": 88.74,
+        "z": 28.98
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N003",
+      "original_id": 3,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 63.86,
+        "y": 71.37,
+        "z": 12.84
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N004",
+      "original_id": 4,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 91.39,
+        "y": 60.96,
+        "z": 27.86
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N005",
+      "original_id": 5,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 99.78,
+        "y": 92.87,
+        "z": 27.29
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N006",
+      "original_id": 6,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 48.13,
+        "y": 49.08,
+        "z": 22.61
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N007",
+      "original_id": 7,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 70.06,
+        "y": 99.98,
+        "z": 10.18
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N008",
+      "original_id": 8,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 88.41,
+        "y": 19.09,
+        "z": 23.56
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N009",
+      "original_id": 9,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 26.08,
+        "y": 68.98,
+        "z": 23.09
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N010",
+      "original_id": 10,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 21.49,
+        "y": 9.63,
+        "z": 13.91
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N011",
+      "original_id": 11,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 42.79,
+        "y": 10.36,
+        "z": 26.62
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N012",
+      "original_id": 12,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 41.55,
+        "y": 4.59,
+        "z": 29.19
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N013",
+      "original_id": 13,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 96.03,
+        "y": 13.24,
+        "z": 19.04
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N014",
+      "original_id": 14,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 20.66,
+        "y": 28.26,
+        "z": 29.25
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N015",
+      "original_id": 15,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 22.37,
+        "y": 72.81,
+        "z": 16.69
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N016",
+      "original_id": 16,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 82.88,
+        "y": 59.2,
+        "z": 28.03
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N017",
+      "original_id": 17,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 86.76,
+        "y": 51.93,
+        "z": 11.31
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N018",
+      "original_id": 18,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 62.34,
+        "y": 39.11,
+        "z": 26.07
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N019",
+      "original_id": 19,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 62.39,
+        "y": 5.22,
+        "z": 25.29
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N020",
+      "original_id": 20,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 66.89,
+        "y": 86.0,
+        "z": 21.99
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N021",
+      "original_id": 21,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 67.85,
+        "y": 37.29,
+        "z": 15.04
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N022",
+      "original_id": 22,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 99.3,
+        "y": 84.43,
+        "z": 14.81
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N023",
+      "original_id": 23,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 48.08,
+        "y": 58.84,
+        "z": 26.54
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N024",
+      "original_id": 24,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 88.16,
+        "y": 76.93,
+        "z": 22.16
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N025",
+      "original_id": 25,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 44.25,
+        "y": 8.75,
+        "z": 21.19
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N026",
+      "original_id": 26,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 10.11,
+        "y": 37.68,
+        "z": 14.13
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N027",
+      "original_id": 27,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 54.23,
+        "y": 48.48,
+        "z": 24.15
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N028",
+      "original_id": 28,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 42.6,
+        "y": 65.08,
+        "z": 28.44
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N029",
+      "original_id": 29,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 35.18,
+        "y": 13.11,
+        "z": 29.39
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N030",
+      "original_id": 30,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 64.75,
+        "y": 3.36,
+        "z": 22.62
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N031",
+      "original_id": 31,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 48.42,
+        "y": 71.3,
+        "z": 27.11
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N032",
+      "original_id": 32,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 19.79,
+        "y": 21.4,
+        "z": 17.09
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N033",
+      "original_id": 33,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 75.53,
+        "y": 60.65,
+        "z": 24.05
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N034",
+      "original_id": 34,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 46.04,
+        "y": 98.59,
+        "z": 21.6
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N035",
+      "original_id": 35,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 52.97,
+        "y": 98.62,
+        "z": 28.53
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N036",
+      "original_id": 36,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 54.01,
+        "y": 42.42,
+        "z": 24.51
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N037",
+      "original_id": 37,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 60.2,
+        "y": 46.29,
+        "z": 13.46
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N038",
+      "original_id": 38,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 48.5,
+        "y": 58.27,
+        "z": 12.42
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N039",
+      "original_id": 39,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 85.62,
+        "y": 22.82,
+        "z": 23.79
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N040",
+      "original_id": 40,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 9.16,
+        "y": 15.31,
+        "z": 12.1
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N041",
+      "original_id": 41,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 75.7,
+        "y": 68.56,
+        "z": 21.94
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N042",
+      "original_id": 42,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 14.74,
+        "y": 98.38,
+        "z": 13.62
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N043",
+      "original_id": 43,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 56.2,
+        "y": 24.81,
+        "z": 27.67
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N044",
+      "original_id": 44,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 3.7,
+        "y": 36.81,
+        "z": 29.17
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N045",
+      "original_id": 45,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 53.8,
+        "y": 34.94,
+        "z": 29.14
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N046",
+      "original_id": 46,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 60.05,
+        "y": 96.79,
+        "z": 21.95
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N047",
+      "original_id": 47,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 19.58,
+        "y": 17.99,
+        "z": 13.38
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N048",
+      "original_id": 48,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 88.69,
+        "y": 55.87,
+        "z": 19.2
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N049",
+      "original_id": 49,
+      "platform_type_id": "uav_isr",
+      "role": "isr",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 25.61,
+        "y": 67.67,
+        "z": 14.45
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N050",
+      "original_id": 50,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 43.34,
+        "y": 52.62,
+        "z": 16.83
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N051",
+      "original_id": 51,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 70.88,
+        "y": 75.08,
+        "z": 10.98
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N052",
+      "original_id": 52,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 76.78,
+        "y": 63.63,
+        "z": 19.83
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N053",
+      "original_id": 53,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 26.31,
+        "y": 18.83,
+        "z": 16.86
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N054",
+      "original_id": 54,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 83.04,
+        "y": 12.47,
+        "z": 12.29
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N055",
+      "original_id": 55,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 34.5,
+        "y": 22.65,
+        "z": 24.17
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N056",
+      "original_id": 56,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 95.35,
+        "y": 68.11,
+        "z": 28.3
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N057",
+      "original_id": 57,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 49.98,
+        "y": 12.4,
+        "z": 18.51
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N058",
+      "original_id": 58,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 13.38,
+        "y": 65.05,
+        "z": 20.05
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N059",
+      "original_id": 59,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 55.85,
+        "y": 99.22,
+        "z": 13.84
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N060",
+      "original_id": 60,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 30.27,
+        "y": 97.79,
+        "z": 13.09
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N061",
+      "original_id": 61,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 83.46,
+        "y": 52.06,
+        "z": 18.44
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N062",
+      "original_id": 62,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 65.09,
+        "y": 55.24,
+        "z": 24.92
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N063",
+      "original_id": 63,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 97.47,
+        "y": 84.03,
+        "z": 14.39
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N064",
+      "original_id": 64,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 1.43,
+        "y": 97.0,
+        "z": 23.97
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N065",
+      "original_id": 65,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 90.93,
+        "y": 4.71,
+        "z": 29.11
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N066",
+      "original_id": 66,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 34.59,
+        "y": 54.19,
+        "z": 27.57
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N067",
+      "original_id": 67,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 83.64,
+        "y": 0.88,
+        "z": 18.94
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N068",
+      "original_id": 68,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 52.23,
+        "y": 46.06,
+        "z": 24.99
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N069",
+      "original_id": 69,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 22.46,
+        "y": 44.88,
+        "z": 18.91
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N070",
+      "original_id": 70,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 4.53,
+        "y": 76.32,
+        "z": 16.29
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N071",
+      "original_id": 71,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 50.04,
+        "y": 92.75,
+        "z": 29.07
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N072",
+      "original_id": 72,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 13.05,
+        "y": 66.3,
+        "z": 28.28
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N073",
+      "original_id": 73,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 95.99,
+        "y": 10.17,
+        "z": 10.35
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N074",
+      "original_id": 74,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 10.07,
+        "y": 46.75,
+        "z": 29.84
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N075",
+      "original_id": 75,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 28.19,
+        "y": 93.3,
+        "z": 14.39
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N076",
+      "original_id": 76,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 60.52,
+        "y": 24.44,
+        "z": 28.7
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N077",
+      "original_id": 77,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 4.63,
+        "y": 65.02,
+        "z": 18.48
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N078",
+      "original_id": 78,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 88.12,
+        "y": 27.34,
+        "z": 26.53
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N079",
+      "original_id": 79,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 77.16,
+        "y": 4.0,
+        "z": 21.74
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N080",
+      "original_id": 80,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 29.82,
+        "y": 37.17,
+        "z": 28.4
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N081",
+      "original_id": 81,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 87.02,
+        "y": 95.42,
+        "z": 26.45
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N082",
+      "original_id": 82,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 5.21,
+        "y": 88.88,
+        "z": 21.9
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N083",
+      "original_id": 83,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 10.6,
+        "y": 43.31,
+        "z": 18.51
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N084",
+      "original_id": 84,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 15.5,
+        "y": 81.79,
+        "z": 11.32
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N085",
+      "original_id": 85,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 90.93,
+        "y": 32.44,
+        "z": 19.12
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N086",
+      "original_id": 86,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 12.35,
+        "y": 76.21,
+        "z": 20.65
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N087",
+      "original_id": 87,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 54.59,
+        "y": 62.55,
+        "z": 23.39
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N088",
+      "original_id": 88,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 26.49,
+        "y": 1.34,
+        "z": 16.22
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N089",
+      "original_id": 89,
+      "platform_type_id": "uav_strike",
+      "role": "strike",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 59.65,
+        "y": 65.57,
+        "z": 22.35
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N090",
+      "original_id": 90,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 88.68,
+        "y": 6.84,
+        "z": 24.43
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N091",
+      "original_id": 91,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 32.89,
+        "y": 15.09,
+        "z": 28.82
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N092",
+      "original_id": 92,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 54.06,
+        "y": 84.21,
+        "z": 21.49
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N093",
+      "original_id": 93,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 48.7,
+        "y": 2.99,
+        "z": 27.55
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N094",
+      "original_id": 94,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 78.88,
+        "y": 12.9,
+        "z": 11.95
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N095",
+      "original_id": 95,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 0.1,
+        "y": 41.42,
+        "z": 10.81
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N096",
+      "original_id": 96,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 71.28,
+        "y": 23.44,
+        "z": 21.55
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N097",
+      "original_id": 97,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 45.06,
+        "y": 10.98,
+        "z": 13.86
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N098",
+      "original_id": 98,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 32.68,
+        "y": 63.29,
+        "z": 18.24
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N099",
+      "original_id": 99,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 37.27,
+        "y": 13.18,
+        "z": 29.57
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N100",
+      "original_id": 100,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 37.95,
+        "y": 1.55,
+        "z": 12.27
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N101",
+      "original_id": 101,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 37.95,
+        "y": 46.77,
+        "z": 28.96
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N102",
+      "original_id": 102,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 27.57,
+        "y": 36.01,
+        "z": 29.56
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N103",
+      "original_id": 103,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 17.54,
+        "y": 63.28,
+        "z": 26.27
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N104",
+      "original_id": 104,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 11.38,
+        "y": 54.82,
+        "z": 13.09
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N105",
+      "original_id": 105,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 92.56,
+        "y": 72.57,
+        "z": 26.38
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N106",
+      "original_id": 106,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 4.51,
+        "y": 55.11,
+        "z": 24.21
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N107",
+      "original_id": 107,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 32.21,
+        "y": 24.54,
+        "z": 14.76
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N108",
+      "original_id": 108,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 52.92,
+        "y": 24.96,
+        "z": 18.41
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N109",
+      "original_id": 109,
+      "platform_type_id": "uav_ew",
+      "role": "ew",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 68.86,
+        "y": 82.94,
+        "z": 10.09
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N110",
+      "original_id": 110,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 86.22,
+        "y": 13.31,
+        "z": 19.39
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N111",
+      "original_id": 111,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 50.69,
+        "y": 19.31,
+        "z": 12.83
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N112",
+      "original_id": 112,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 39.35,
+        "y": 52.91,
+        "z": 28.02
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N113",
+      "original_id": 113,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 99.2,
+        "y": 50.58,
+        "z": 10.98
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N114",
+      "original_id": 114,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 93.39,
+        "y": 35.0,
+        "z": 15.73
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N115",
+      "original_id": 115,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 0.64,
+        "y": 86.02,
+        "z": 14.57
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N116",
+      "original_id": 116,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 80.49,
+        "y": 2.72,
+        "z": 22.3
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N117",
+      "original_id": 117,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 26.51,
+        "y": 28.7,
+        "z": 18.44
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N118",
+      "original_id": 118,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 17.35,
+        "y": 82.1,
+        "z": 13.96
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N119",
+      "original_id": 119,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 19.4,
+        "y": 3.08,
+        "z": 22.83
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N120",
+      "original_id": 120,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 18.19,
+        "y": 65.05,
+        "z": 21.1
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N121",
+      "original_id": 121,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 0.71,
+        "y": 50.67,
+        "z": 24.24
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N122",
+      "original_id": 122,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 32.86,
+        "y": 36.78,
+        "z": 11.17
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N123",
+      "original_id": 123,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 70.31,
+        "y": 89.99,
+        "z": 17.3
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N124",
+      "original_id": 124,
+      "platform_type_id": "uav_relay",
+      "role": "relay",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 74.45,
+        "y": 60.06,
+        "z": 19.41
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N125",
+      "original_id": 125,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 76.71,
+        "y": 2.71,
+        "z": 13.23
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N126",
+      "original_id": 126,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 51.7,
+        "y": 45.75,
+        "z": 22.85
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N127",
+      "original_id": 127,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 31.17,
+        "y": 64.21,
+        "z": 17.93
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N128",
+      "original_id": 128,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 52.52,
+        "y": 30.57,
+        "z": 24.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N129",
+      "original_id": 129,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 95.27,
+        "y": 65.56,
+        "z": 19.77
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N130",
+      "original_id": 130,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 64.31,
+        "y": 82.07,
+        "z": 19.95
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N131",
+      "original_id": 131,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 94.08,
+        "y": 36.36,
+        "z": 18.26
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N132",
+      "original_id": 132,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 57.33,
+        "y": 9.83,
+        "z": 17.5
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N133",
+      "original_id": 133,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 79.03,
+        "y": 27.74,
+        "z": 28.87
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N134",
+      "original_id": 134,
+      "platform_type_id": "uav_command",
+      "role": "command",
+      "platform_class": "UAV",
+      "domain": "air",
+      "position": {
+        "x": 23.79,
+        "y": 77.91,
+        "z": 22.16
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N135",
+      "original_id": 135,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 56.2,
+        "y": 29.7,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N136",
+      "original_id": 136,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 47.59,
+        "y": 21.77,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N137",
+      "original_id": 137,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 4.63,
+        "y": 83.74,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N138",
+      "original_id": 138,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 48.5,
+        "y": 86.32,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N139",
+      "original_id": 139,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 84.79,
+        "y": 21.63,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N140",
+      "original_id": 140,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 16.0,
+        "y": 5.75,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N141",
+      "original_id": 141,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 66.57,
+        "y": 0.67,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N142",
+      "original_id": 142,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 0.38,
+        "y": 16.8,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N143",
+      "original_id": 143,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 72.63,
+        "y": 7.1,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N144",
+      "original_id": 144,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 92.73,
+        "y": 45.65,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N145",
+      "original_id": 145,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 84.42,
+        "y": 66.3,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N146",
+      "original_id": 146,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 95.52,
+        "y": 67.14,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N147",
+      "original_id": 147,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 34.97,
+        "y": 66.43,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N148",
+      "original_id": 148,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 78.71,
+        "y": 71.64,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N149",
+      "original_id": 149,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 61.2,
+        "y": 55.52,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N150",
+      "original_id": 150,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 22.12,
+        "y": 34.92,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N151",
+      "original_id": 151,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 63.37,
+        "y": 67.22,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N152",
+      "original_id": 152,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 93.93,
+        "y": 15.67,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N153",
+      "original_id": 153,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 59.66,
+        "y": 47.21,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N154",
+      "original_id": 154,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 16.48,
+        "y": 54.04,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N155",
+      "original_id": 155,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 92.44,
+        "y": 35.07,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N156",
+      "original_id": 156,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 98.33,
+        "y": 64.2,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N157",
+      "original_id": 157,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 5.39,
+        "y": 62.39,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N158",
+      "original_id": 158,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 15.36,
+        "y": 65.87,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N159",
+      "original_id": 159,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 95.04,
+        "y": 39.09,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N160",
+      "original_id": 160,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 29.47,
+        "y": 42.66,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N161",
+      "original_id": 161,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 11.8,
+        "y": 31.0,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N162",
+      "original_id": 162,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 21.31,
+        "y": 48.55,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N163",
+      "original_id": 163,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 9.26,
+        "y": 64.3,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N164",
+      "original_id": 164,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 42.39,
+        "y": 2.11,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N165",
+      "original_id": 165,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 40.89,
+        "y": 8.56,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N166",
+      "original_id": 166,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 97.72,
+        "y": 73.04,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N167",
+      "original_id": 167,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 45.09,
+        "y": 24.12,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N168",
+      "original_id": 168,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 8.15,
+        "y": 45.38,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N169",
+      "original_id": 169,
+      "platform_type_id": "ugv_isr",
+      "role": "isr",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 39.25,
+        "y": 39.12,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N170",
+      "original_id": 170,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 59.82,
+        "y": 23.98,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N171",
+      "original_id": 171,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 35.31,
+        "y": 66.87,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N172",
+      "original_id": 172,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 23.18,
+        "y": 95.94,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N173",
+      "original_id": 173,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 78.41,
+        "y": 54.12,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N174",
+      "original_id": 174,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 9.81,
+        "y": 72.4,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N175",
+      "original_id": 175,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 56.91,
+        "y": 29.96,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N176",
+      "original_id": 176,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 48.46,
+        "y": 68.24,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N177",
+      "original_id": 177,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 76.71,
+        "y": 7.2,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N178",
+      "original_id": 178,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 84.92,
+        "y": 0.73,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N179",
+      "original_id": 179,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 65.83,
+        "y": 59.3,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N180",
+      "original_id": 180,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 10.68,
+        "y": 84.74,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N181",
+      "original_id": 181,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 8.49,
+        "y": 5.94,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N182",
+      "original_id": 182,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 33.4,
+        "y": 22.19,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N183",
+      "original_id": 183,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 30.69,
+        "y": 59.78,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N184",
+      "original_id": 184,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 21.91,
+        "y": 65.01,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N185",
+      "original_id": 185,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 28.76,
+        "y": 96.49,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N186",
+      "original_id": 186,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 93.12,
+        "y": 27.85,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N187",
+      "original_id": 187,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 14.59,
+        "y": 5.81,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N188",
+      "original_id": 188,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 48.63,
+        "y": 1.23,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N189",
+      "original_id": 189,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 63.52,
+        "y": 91.0,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N190",
+      "original_id": 190,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 92.74,
+        "y": 95.3,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N191",
+      "original_id": 191,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 85.82,
+        "y": 6.15,
+        "z": 0.0
+      },
+      "region": "B",
+      "status": "active"
+    },
+    {
+      "node_id": "N192",
+      "original_id": 192,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 48.55,
+        "y": 23.5,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N193",
+      "original_id": 193,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 87.92,
+        "y": 97.35,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N194",
+      "original_id": 194,
+      "platform_type_id": "ugv_strike",
+      "role": "strike",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 26.23,
+        "y": 27.91,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    },
+    {
+      "node_id": "N195",
+      "original_id": 195,
+      "platform_type_id": "ugv_command",
+      "role": "command",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 55.77,
+        "y": 77.06,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N196",
+      "original_id": 196,
+      "platform_type_id": "ugv_command",
+      "role": "command",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 11.08,
+        "y": 80.28,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N197",
+      "original_id": 197,
+      "platform_type_id": "ugv_command",
+      "role": "command",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 55.62,
+        "y": 67.16,
+        "z": 0.0
+      },
+      "region": "D",
+      "status": "active"
+    },
+    {
+      "node_id": "N198",
+      "original_id": 198,
+      "platform_type_id": "ugv_command",
+      "role": "command",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 42.85,
+        "y": 95.52,
+        "z": 0.0
+      },
+      "region": "C",
+      "status": "active"
+    },
+    {
+      "node_id": "N199",
+      "original_id": 199,
+      "platform_type_id": "ugv_command",
+      "role": "command",
+      "platform_class": "UGV",
+      "domain": "land",
+      "position": {
+        "x": 16.46,
+        "y": 36.5,
+        "z": 0.0
+      },
+      "region": "A",
+      "status": "active"
+    }
+  ]
+}

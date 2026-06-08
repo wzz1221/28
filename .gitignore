@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+node_modules/
+frontend/node_modules/
+
+# Local configuration
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.codex/
+.agents/
+.gitrepo/
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Large local datasets, checkpoints, and database state
+/data/
+/data.zip
+/model/
+/model.zip
+neo4j_data/
+
+# Generated outputs
+artifacts/
+output/
+results/

@@ -1,0 +1,4 @@
+# Point1/Point2 core runtime uses Python standard library only.
+# The optional frontend API needs FastAPI/Uvicorn.
+fastapi==0.110.0
+uvicorn==0.23.2

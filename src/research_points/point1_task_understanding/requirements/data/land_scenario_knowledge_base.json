@@ -1,0 +1,752 @@
+{
+  "scenario": "land",
+  "scenario_name_zh": "地面场景",
+  "scenario_description": "无人车作战场景，受地形遮蔽与中继跃点影响，周期较长",
+  "messages": {
+    "msg_M_command_recon": {
+      "msg_id": "msg_M_command_recon",
+      "msg_code": "M",
+      "msg_name": "命令消息(侦察)",
+      "task": "coop_recon",
+      "importance": "high",
+      "scenario": "land_scenario",
+      "trigger_mode": "Event",
+      "encapsulation": "STD",
+      "link": "c2_link",
+      "payload_bits": 180,
+      "period_s": 120,
+      "retransmit_count": 4,
+      "rrn": 8,
+      "single_success_rate": 0.9,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 18.17,
+        "delivery_latency_ms": 3000,
+        "delivery_reliability": 0.99999
+      },
+      "acceptance_thresholds": {
+        "profile_id": "high_event",
+        "min_effective_bandwidth_bps": 13.62,
+        "max_delivery_latency_ms": 5250.0,
+        "min_delivery_reliability": 0.98
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 18.17,
+        "latency_ms": 3000,
+        "reliability": 0.99999
+      }
+    },
+    "msg_Q_sigint": {
+      "msg_id": "msg_Q_sigint",
+      "msg_code": "Q",
+      "msg_name": "技侦情报消息",
+      "task": "coop_recon",
+      "importance": "medium",
+      "scenario": "land_scenario",
+      "trigger_mode": "Periodic",
+      "encapsulation": "P2DP",
+      "link": "intel_link",
+      "payload_bits": 2048,
+      "period_s": 20,
+      "retransmit_count": 2,
+      "rrn": 8,
+      "single_success_rate": 0.88,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 364.8,
+        "delivery_latency_ms": 13000.0,
+        "delivery_reliability": 0.998272
+      },
+      "acceptance_thresholds": {
+        "profile_id": "medium_periodic",
+        "min_effective_bandwidth_bps": 255.36,
+        "max_delivery_latency_ms": 19500.0,
+        "min_delivery_reliability": 0.95
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 364.8,
+        "latency_ms": 13000.0,
+        "reliability": 0.998272
+      }
+    },
+    "msg_P_image": {
+      "msg_id": "msg_P_image",
+      "msg_code": "P",
+      "msg_name": "图像消息",
+      "task": "coop_recon",
+      "importance": "medium",
+      "scenario": "land_scenario",
+      "trigger_mode": "Event",
+      "encapsulation": "P2DP",
+      "link": "intel_link",
+      "payload_bits": 2048,
+      "period_s": 60,
+      "retransmit_count": 2,
+      "rrn": 7,
+      "single_success_rate": 0.85,
+      "external_payload_bits": 409600,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "external_bearer_with_link16_summary",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 121.6,
+        "delivery_latency_ms": 6000,
+        "delivery_reliability": 0.996625
+      },
+      "acceptance_thresholds": {
+        "profile_id": "summary_event",
+        "min_effective_bandwidth_bps": 72.96,
+        "max_delivery_latency_ms": 12000.0,
+        "min_delivery_reliability": 0.9
+      },
+      "engineering_basis": {
+        "transport_mode": "external_bearer_with_link16_summary",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ],
+        "note_zh": "大载荷通过外部承载传输；当前payload_bits仅表示Link 16侧降级摘要或指示信息。"
+      },
+      "network_requirements": {
+        "bandwidth_bps": 121.6,
+        "latency_ms": 6000,
+        "reliability": 0.996625
+      }
+    },
+    "msg_P_video": {
+      "msg_id": "msg_P_video",
+      "msg_code": "P",
+      "msg_name": "视频消息",
+      "task": "coop_recon",
+      "importance": "low",
+      "scenario": "land_scenario",
+      "trigger_mode": "Streaming",
+      "encapsulation": "P2DP",
+      "link": "intel_link",
+      "payload_bits": 1024,
+      "period_s": 5,
+      "retransmit_count": 0,
+      "rrn": 9,
+      "single_success_rate": 0.85,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": 256000,
+      "transport_mode": "external_bearer_with_link16_summary",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 281.6,
+        "delivery_latency_ms": 1500,
+        "delivery_reliability": 0.85
+      },
+      "acceptance_thresholds": {
+        "profile_id": "summary_streaming",
+        "min_effective_bandwidth_bps": 168.96,
+        "max_delivery_latency_ms": 3000.0,
+        "min_delivery_reliability": 0.85
+      },
+      "engineering_basis": {
+        "transport_mode": "external_bearer_with_link16_summary",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ],
+        "note_zh": "大载荷通过外部承载传输；当前payload_bits仅表示Link 16侧降级摘要或指示信息。"
+      },
+      "network_requirements": {
+        "bandwidth_bps": 281.6,
+        "latency_ms": 1500,
+        "reliability": 0.85
+      }
+    },
+    "msg_P_audio": {
+      "msg_id": "msg_P_audio",
+      "msg_code": "P",
+      "msg_name": "语音消息",
+      "task": "coop_recon",
+      "importance": "low",
+      "scenario": "land_scenario",
+      "trigger_mode": "Streaming",
+      "encapsulation": "P2DP",
+      "link": "intel_link",
+      "payload_bits": 512,
+      "period_s": 5,
+      "retransmit_count": 0,
+      "rrn": 9,
+      "single_success_rate": 0.88,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": 32000,
+      "transport_mode": "external_bearer_with_link16_summary",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 179.2,
+        "delivery_latency_ms": 1500,
+        "delivery_reliability": 0.88
+      },
+      "acceptance_thresholds": {
+        "profile_id": "summary_streaming",
+        "min_effective_bandwidth_bps": 107.52,
+        "max_delivery_latency_ms": 3000.0,
+        "min_delivery_reliability": 0.85
+      },
+      "engineering_basis": {
+        "transport_mode": "external_bearer_with_link16_summary",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ],
+        "note_zh": "大载荷通过外部承载传输；当前payload_bits仅表示Link 16侧降级摘要或指示信息。"
+      },
+      "network_requirements": {
+        "bandwidth_bps": 179.2,
+        "latency_ms": 1500,
+        "reliability": 0.88
+      }
+    },
+    "msg_C_status_recon": {
+      "msg_id": "msg_C_status_recon",
+      "msg_code": "C",
+      "msg_name": "状态消息(侦察)",
+      "task": "coop_recon",
+      "importance": "medium",
+      "scenario": "land_scenario",
+      "trigger_mode": "Periodic",
+      "encapsulation": "STD",
+      "link": "c2_link",
+      "payload_bits": 128,
+      "period_s": 10,
+      "retransmit_count": 2,
+      "rrn": 9,
+      "single_success_rate": 0.91,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 115.2,
+        "delivery_latency_ms": 6500.0,
+        "delivery_reliability": 0.999271
+      },
+      "acceptance_thresholds": {
+        "profile_id": "medium_periodic",
+        "min_effective_bandwidth_bps": 80.64,
+        "max_delivery_latency_ms": 9750.0,
+        "min_delivery_reliability": 0.95
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 115.2,
+        "latency_ms": 6500.0,
+        "reliability": 0.999271
+      }
+    },
+    "msg_N_command_strike": {
+      "msg_id": "msg_N_command_strike",
+      "msg_code": "N",
+      "msg_name": "命令消息(打击)",
+      "task": "coop_strike",
+      "importance": "critical",
+      "scenario": "land_scenario",
+      "trigger_mode": "Event",
+      "encapsulation": "STD",
+      "link": "c2_link",
+      "payload_bits": 200,
+      "period_s": 60,
+      "retransmit_count": 5,
+      "rrn": 8,
+      "single_success_rate": 0.92,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 45.6,
+        "delivery_latency_ms": 3000,
+        "delivery_reliability": 1.0
+      },
+      "acceptance_thresholds": {
+        "profile_id": "critical_event",
+        "min_effective_bandwidth_bps": 36.48,
+        "max_delivery_latency_ms": 4500.0,
+        "min_delivery_reliability": 0.995
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 45.6,
+        "latency_ms": 3000,
+        "reliability": 1.0
+      }
+    },
+    "msg_T_strike_intel": {
+      "msg_id": "msg_T_strike_intel",
+      "msg_code": "T",
+      "msg_name": "打击情报消息",
+      "task": "coop_strike",
+      "importance": "high",
+      "scenario": "land_scenario",
+      "trigger_mode": "Event",
+      "encapsulation": "P2DP",
+      "link": "intel_link",
+      "payload_bits": 4096,
+      "period_s": 40,
+      "retransmit_count": 3,
+      "rrn": 8,
+      "single_success_rate": 0.89,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 448.0,
+        "delivery_latency_ms": 3000,
+        "delivery_reliability": 0.999854
+      },
+      "acceptance_thresholds": {
+        "profile_id": "high_event",
+        "min_effective_bandwidth_bps": 336.0,
+        "max_delivery_latency_ms": 5250.0,
+        "min_delivery_reliability": 0.98
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 448.0,
+        "latency_ms": 3000,
+        "reliability": 0.999854
+      }
+    },
+    "msg_E_engagement": {
+      "msg_id": "msg_E_engagement",
+      "msg_code": "E",
+      "msg_name": "交战协同消息",
+      "task": "coop_strike",
+      "importance": "critical",
+      "scenario": "land_scenario",
+      "trigger_mode": "Event",
+      "encapsulation": "P4",
+      "link": "weapon_link",
+      "payload_bits": 512,
+      "period_s": 10,
+      "retransmit_count": 5,
+      "rrn": 9,
+      "single_success_rate": 0.93,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 614.4,
+        "delivery_latency_ms": 1500,
+        "delivery_reliability": 1.0
+      },
+      "acceptance_thresholds": {
+        "profile_id": "critical_event",
+        "min_effective_bandwidth_bps": 491.52,
+        "max_delivery_latency_ms": 2250.0,
+        "min_delivery_reliability": 0.995
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 614.4,
+        "latency_ms": 1500,
+        "reliability": 1.0
+      }
+    },
+    "msg_C_status_strike": {
+      "msg_id": "msg_C_status_strike",
+      "msg_code": "C",
+      "msg_name": "状态消息(打击)",
+      "task": "coop_strike",
+      "importance": "medium",
+      "scenario": "land_scenario",
+      "trigger_mode": "Periodic",
+      "encapsulation": "STD",
+      "link": "c2_link",
+      "payload_bits": 128,
+      "period_s": 10,
+      "retransmit_count": 2,
+      "rrn": 9,
+      "single_success_rate": 0.91,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 115.2,
+        "delivery_latency_ms": 6500.0,
+        "delivery_reliability": 0.999271
+      },
+      "acceptance_thresholds": {
+        "profile_id": "medium_periodic",
+        "min_effective_bandwidth_bps": 80.64,
+        "max_delivery_latency_ms": 9750.0,
+        "min_delivery_reliability": 0.95
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 115.2,
+        "latency_ms": 6500.0,
+        "reliability": 0.999271
+      }
+    },
+    "msg_V_command_positioning": {
+      "msg_id": "msg_V_command_positioning",
+      "msg_code": "V",
+      "msg_name": "命令消息(定位)",
+      "task": "coop_positioning",
+      "importance": "high",
+      "scenario": "land_scenario",
+      "trigger_mode": "Event",
+      "encapsulation": "STD",
+      "link": "c2_link",
+      "payload_bits": 180,
+      "period_s": 120,
+      "retransmit_count": 4,
+      "rrn": 8,
+      "single_success_rate": 0.9,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 18.17,
+        "delivery_latency_ms": 3000,
+        "delivery_reliability": 0.99999
+      },
+      "acceptance_thresholds": {
+        "profile_id": "high_event",
+        "min_effective_bandwidth_bps": 13.62,
+        "max_delivery_latency_ms": 5250.0,
+        "min_delivery_reliability": 0.98
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 18.17,
+        "latency_ms": 3000,
+        "reliability": 0.99999
+      }
+    },
+    "msg_K_surveillance_intel": {
+      "msg_id": "msg_K_surveillance_intel",
+      "msg_code": "K",
+      "msg_name": "监视情报消息",
+      "task": "coop_positioning",
+      "importance": "medium",
+      "scenario": "land_scenario",
+      "trigger_mode": "Periodic",
+      "encapsulation": "P2DP",
+      "link": "intel_link",
+      "payload_bits": 1024,
+      "period_s": 30,
+      "retransmit_count": 2,
+      "rrn": 8,
+      "single_success_rate": 0.88,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 140.8,
+        "delivery_latency_ms": 18000.0,
+        "delivery_reliability": 0.998272
+      },
+      "acceptance_thresholds": {
+        "profile_id": "medium_periodic",
+        "min_effective_bandwidth_bps": 98.56,
+        "max_delivery_latency_ms": 27000.0,
+        "min_delivery_reliability": 0.95
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 140.8,
+        "latency_ms": 18000.0,
+        "reliability": 0.998272
+      }
+    },
+    "msg_L_positioning": {
+      "msg_id": "msg_L_positioning",
+      "msg_code": "L",
+      "msg_name": "定位监视消息",
+      "task": "coop_positioning",
+      "importance": "high",
+      "scenario": "land_scenario",
+      "trigger_mode": "Periodic",
+      "encapsulation": "P4",
+      "link": "intel_link",
+      "payload_bits": 256,
+      "period_s": 5,
+      "retransmit_count": 3,
+      "rrn": 9,
+      "single_success_rate": 0.89,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 614.4,
+        "delivery_latency_ms": 4000.0,
+        "delivery_reliability": 0.999854
+      },
+      "acceptance_thresholds": {
+        "profile_id": "high_periodic",
+        "min_effective_bandwidth_bps": 491.52,
+        "max_delivery_latency_ms": 5600.0,
+        "min_delivery_reliability": 0.98
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 614.4,
+        "latency_ms": 4000.0,
+        "reliability": 0.999854
+      }
+    },
+    "msg_C_status_positioning": {
+      "msg_id": "msg_C_status_positioning",
+      "msg_code": "C",
+      "msg_name": "状态消息(定位)",
+      "task": "coop_positioning",
+      "importance": "medium",
+      "scenario": "land_scenario",
+      "trigger_mode": "Periodic",
+      "encapsulation": "STD",
+      "link": "c2_link",
+      "payload_bits": 128,
+      "period_s": 10,
+      "retransmit_count": 2,
+      "rrn": 9,
+      "single_success_rate": 0.91,
+      "external_payload_bits": null,
+      "external_payload_bits_per_second": null,
+      "transport_mode": "link16_message_engineering_model",
+      "nominal_baseline": {
+        "effective_bandwidth_bps": 115.2,
+        "delivery_latency_ms": 6500.0,
+        "delivery_reliability": 0.999271
+      },
+      "acceptance_thresholds": {
+        "profile_id": "medium_periodic",
+        "min_effective_bandwidth_bps": 80.64,
+        "max_delivery_latency_ms": 9750.0,
+        "min_delivery_reliability": 0.95
+      },
+      "engineering_basis": {
+        "transport_mode": "link16_message_engineering_model",
+        "standard_alignment": "conceptual_mapping_not_protocol_certification",
+        "evidence_ids": [
+          "dla_mil_std_6016",
+          "rand_link16_report",
+          "project_engineering_assumption"
+        ],
+        "assumption_fields": [
+          "payload_bits",
+          "period_s",
+          "retransmit_count",
+          "rrn",
+          "single_success_rate",
+          "encapsulation_overhead_bits",
+          "acceptance_thresholds"
+        ]
+      },
+      "network_requirements": {
+        "bandwidth_bps": 115.2,
+        "latency_ms": 6500.0,
+        "reliability": 0.999271
+      }
+    }
+  }
+}
