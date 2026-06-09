@@ -1,0 +1,1 @@
+from research_points.point1_task_understanding.scenario.build_doc_scenario_kg import *

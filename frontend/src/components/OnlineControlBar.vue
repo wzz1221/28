@@ -12,7 +12,7 @@
         </select>
       </label>
       <button :disabled="store.state.loading || !store.state.backendAvailable" @click="run">
-        {{ store.state.loading ? '流水线执行中' : '执行 Point1/Point2 并播放' }}
+        {{ store.state.loading ? '执行中' : '执行' }}
       </button>
     </div>
     <div v-if="store.state.loading || store.state.error" :class="['online-status-line', { error: store.state.error }]">
@@ -47,7 +47,7 @@ export default {
     },
     statusText () {
       if (this.store.state.error) return `执行失败：${this.store.state.error}`
-      if (this.store.state.loading) return `正在执行：${this.store.state.currentStage || '准备运行 Point1/Point2 流水线'}`
+      if (this.store.state.loading) return `正在执行：${this.store.state.currentStage || '准备运行图谱构建流程'}`
       if (!this.store.state.backendAvailable) return '本地 API 未连接，请启动后端服务后刷新页面'
       if (this.store.state.execution.durationS) return `执行时刻 ${this.clockText(this.store.state.execution.currentSecond)} / ${this.clockText(this.store.state.execution.durationS)}`
       if (this.store.state.lastRun) return `最近一次流水线耗时 ${this.store.state.lastRun.elapsedSeconds} 秒`

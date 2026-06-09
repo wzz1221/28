@@ -1,11 +1,11 @@
 <template>
   <div class="page">
     <div class="page-heading">
-      <div><span>POINT 02</span><h2>任务线程-网络参数时序知识图谱</h2></div>
-      <p>进行任务线程实例化，并绑定主发送节点、链路类型、时间区间与 QoS。</p>
+      <div><span>POINT 02</span><h2>红蓝无人作战时序知识图谱</h2></div>
+      <p>根据 28s 文档任务阶段表，构建事件顺序、红蓝行动、仿真结果和候选节点关系。</p>
     </div>
 
-    <TechPanel title="任务线程时间轴" subtitle="点击步骤查看详细信息">
+    <TechPanel title="任务阶段时间轴" subtitle="点击事件查看候选节点">
       <div class="point2-timeline-grid">
         <div class="timeline-scroll">
           <div class="timeline timeline--lanes" :style="{ height: timelineHeight + 'px' }">
@@ -15,23 +15,23 @@
             <button
               v-for="event in timelineEvents"
               :key="event.step"
-              :class="['timeline-bar', event.link, { active: event.step === selected.step }]"
+              :class="['timeline-bar', { active: event.step === selected.step }]"
               :style="{ left: event.start / timelineScale * 100 + '%', width: Math.max((event.end - event.start) / timelineScale * 100, 7) + '%', top: (event.lane * 72 + 28) + 'px' }"
               @click="selectedStepId = event.step">
-              <b>{{ event.stageName }}</b><span>{{ event.label }}</span><small>{{ event.start }} - {{ event.end }} ms</small>
+              <b>{{ event.stageName }}</b><span>{{ event.label }}</span><small>{{ event.timeMarker }}</small>
             </button>
           </div>
         </div>
         <div class="timeline-summary">
-          <MetricCard label="流程阶段" :value="point2.stages.length" note="任务线程阶段" />
-          <MetricCard label="时序步骤" :value="displayEvents.length" note="全部已绑定" tone="green" />
-          <MetricCard label="计划跨度" :value="durationSeconds + ' s'" :note="timelineModeNote" />
+          <MetricCard label="任务阶段" :value="point2.stages.length" note="文档阶段" />
+          <MetricCard label="时序事件" :value="displayEvents.length" note="T-K/T+Y 标记" tone="green" />
+          <MetricCard label="相对序列" :value="durationSeconds" :note="timelineModeNote" />
         </div>
       </div>
     </TechPanel>
 
     <div class="point2-kg-grid">
-      <TechPanel title="任务线程-网络参数时序知识图谱" subtitle="主链高亮 / 候选关系降权 / 图例筛选">
+      <TechPanel title="任务阶段-候选节点时序知识图谱" subtitle="事件主链 / 执行候选 / 目标候选">
         <TemporalKnowledgeGraphChart :graph="point2.temporalGraph.visualization" :selected-step="selected.step" @select-step="selectedStepId = $event" />
         <div class="kg-stat-grid">
           <span>完整实体 <b>{{ graphStats.fullEntityCount }}</b></span>
@@ -41,23 +41,23 @@
         </div>
       </TechPanel>
       <div class="stack">
-        <TechPanel title="时序事件清单" subtitle="扩展四元组的事件视图">
+        <TechPanel title="时序事件清单" subtitle="文档任务阶段表">
           <div class="event-list">
             <button v-for="(event, index) in displayEvents" :key="event.step" :class="{ active: event.step === selected.step }" @click="selectedStepId = event.step">
-              <span>{{ String(index + 1).padStart(2, '0') }}</span><div><b>{{ event.label }}</b><small>{{ event.step }}</small></div><em :class="event.link">{{ event.link }}</em>
+              <span>{{ String(index + 1).padStart(2, '0') }}</span><div><b>{{ event.label }}</b><small>{{ event.timeMarker }} / {{ event.stageName }}</small></div><em>{{ event.timeMarker }}</em>
             </button>
           </div>
         </TechPanel>
-        <TechPanel title="步骤绑定详情" :subtitle="selected.stageName + ' 阶段'">
+        <TechPanel title="事件候选详情" :subtitle="selected.stageName">
           <div class="detail-card">
             <h3>{{ selected.label }}</h3>
-            <p>{{ selected.step }}</p>
+            <p>{{ selected.timeMarker }} / {{ selected.step }}</p>
             <div class="detail-grid">
-              <div><span>消息标识</span><b>{{ selected.message }}</b></div>
-              <div><span>链路类型</span><b>{{ selected.link }}</b></div>
-              <div><span>主发送节点</span><b>{{ selected.sender }}</b></div>
-              <div><span>相对时间窗</span><b>{{ selected.start }} - {{ selected.end }} ms</b></div>
-              <div><span>QoS 名义基线</span><b>{{ selected.qos }}</b></div>
+              <div><span>红方行动</span><b>{{ selected.redAction }}</b></div>
+              <div><span>蓝方行动</span><b>{{ selected.blueAction }}</b></div>
+              <div><span>仿真结果</span><b>{{ selected.simulation }}</b></div>
+              <div><span>执行候选</span><b>{{ selected.executorCandidates.join('、') || '无' }}</b></div>
+              <div><span>目标候选</span><b>{{ selected.targetCandidates.join('、') || '无' }}</b></div>
               <div class="dependency"><span>前置步骤</span><b v-if="!selected.dependsOn.length">任务起点</b><b v-for="item in selected.dependsOn" :key="item">{{ item }}</b></div>
             </div>
           </div>
@@ -99,10 +99,10 @@ export default {
       return Math.max(...this.displayEvents.map(event => event.end), 1)
     },
     durationSeconds () {
-      return (this.timelineScale / 1000).toFixed(1)
+      return this.timelineScale + ' 段'
     },
     timelineModeNote () {
-      return '模板相对任务时钟'
+      return '文档相对时刻'
     },
     timelineEvents () {
       const laneEnds = []
@@ -120,7 +120,7 @@ export default {
       return this.laneCount * 72 + 52
     },
     timelineTicks () {
-      const step = this.timelineScale <= 12000 ? 1500 : Math.ceil(this.timelineScale / 7 / 1000) * 1000
+      const step = 1
       const ticks = []
       for (let value = 0; value <= this.timelineScale; value += step) ticks.push(value)
       if (ticks[ticks.length - 1] !== this.timelineScale) ticks.push(this.timelineScale)

@@ -1,0 +1,1 @@
+from research_points.point2_temporal_kg.temporal.build_doc_temporal_kg import *

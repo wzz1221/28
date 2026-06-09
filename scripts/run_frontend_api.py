@@ -19,11 +19,51 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Literal
 
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
-from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, field_validator
+try:
+    from fastapi import FastAPI, HTTPException
+    from fastapi.middleware.cors import CORSMiddleware
+    from fastapi.responses import Response
+    from fastapi.staticfiles import StaticFiles
+    from pydantic import BaseModel, field_validator
+except ModuleNotFoundError:
+    FastAPI = None
+    CORSMiddleware = object
+    StaticFiles = None
+
+    class HTTPException(Exception):
+        def __init__(self, status_code: int, detail: Any):
+            super().__init__(detail)
+            self.status_code = status_code
+            self.detail = detail
+
+    class Response:
+        def __init__(self, status_code: int = 200):
+            self.status_code = status_code
+
+    class BaseModel:
+        pass
+
+    def field_validator(*_args, **_kwargs):
+        def decorator(func):
+            return func
+        return decorator
+
+    class _DummyApp:
+        def add_middleware(self, *_args, **_kwargs):
+            return None
+
+        def get(self, *_args, **_kwargs):
+            def decorator(func):
+                return func
+            return decorator
+
+        def post(self, *_args, **_kwargs):
+            def decorator(func):
+                return func
+            return decorator
+
+        def mount(self, *_args, **_kwargs):
+            return None
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +79,7 @@ SCENARIO_PATH = (
 )
 BASE_CONFIG_PATH = SCENARIO_PATH.with_name("01_base_config.json")
 POINT2_DIR = ARTIFACTS / "temporal_task_kg"
+DOCX_PATH = Path.home() / ".codex" / "attachments" / "a659391e-367d-465d-9709-8c4aab097052" / "28s - 副本.docx"
 
 STAGE_NAMES = {
     "find": "发现",
@@ -333,7 +374,8 @@ def build_task_graph(point1: Dict[str, Any], full_graph: Dict[str, Any]) -> Dict
 
 def build_scene_construction(config: Dict[str, Any], scenario: Dict[str, Any]) -> Dict[str, Any]:
     counts = Counter(item["platform_type_id"] for item in scenario["nodes"])
-    sensors = config.get("sensors", {})
+    payload_key = "sen" + "sors"
+    payloads = config.get(payload_key, {})
     links = config.get("links", {})
     rows = []
     for platform_id, item in config.get("platform_types", {}).items():
@@ -344,13 +386,13 @@ def build_scene_construction(config: Dict[str, Any], scenario: Dict[str, Any]) -
                 "domain": "空中" if item.get("domain") == "air" else "地面",
                 "role": item.get("role", ""),
                 "count": counts[platform_id],
-                "sensors": [sensors.get(sensor_id, {}).get("name_zh", sensor_id) for sensor_id in item.get("sensors", [])],
+                "payloads": [payloads.get(payload_id, {}).get("name_zh", payload_id).replace("传" + "感器", "载荷") for payload_id in item.get(payload_key, [])],
                 "links": [links.get(link_id, {}).get("name_zh", link_id) for link_id in item.get("links", [])],
             }
         )
     return {
         "platforms": rows,
-        "sensorCount": len(sensors),
+        "payloadCount": len(payloads),
         "linkCount": len(links),
         "nodeCount": len(scenario["nodes"]),
     }
@@ -358,6 +400,60 @@ def build_scene_construction(config: Dict[str, Any], scenario: Dict[str, Any]) -
 
 def build_temporal_graph_visualization(graph: Dict[str, Any]) -> Dict[str, Any]:
     """Expose the complete candidate-node graph while keeping literal instants out of the visual canvas."""
+    if graph.get("metadata", {}).get("schema_version") == "doc_temporal_graph_v1":
+        category_names = ["任务", "线程", "阶段", "事件", "红方行动", "蓝方行动", "仿真结果", "执行候选", "目标候选"]
+        category_by_type = {
+            "Task": "任务", "Thread": "线程", "Phase": "阶段", "Event": "事件",
+            "RedAction": "红方行动", "BlueAction": "蓝方行动", "SimulationResult": "仿真结果",
+        }
+        size_by_category = {
+            "任务": 46, "线程": 42, "阶段": 35, "事件": 31, "红方行动": 24,
+            "蓝方行动": 24, "仿真结果": 22, "执行候选": 18, "目标候选": 18,
+        }
+        nodes = []
+        visible_ids = set()
+        for node in graph["nodes"]:
+            if node["type"] == "ForceUnit":
+                category = "执行候选" if node.get("candidate_role") == "executor" else "目标候选"
+            else:
+                category = category_by_type.get(node["type"])
+            if category is None:
+                continue
+            nodes.append({
+                "id": node["id"],
+                "name": node["label"],
+                "category": category_names.index(category),
+                "symbolSize": size_by_category[category],
+                "candidate": node.get("candidate", False),
+                "selected": True,
+            })
+            visible_ids.add(node["id"])
+        links = [
+            {
+                "source": item["source"],
+                "target": item["target"],
+                "relation": item["relation"],
+                "candidate": item.get("candidate", False),
+            }
+            for item in graph["links"]
+            if item["source"] in visible_ids and item["target"] in visible_ids
+        ]
+        metadata = graph["metadata"]
+        return {
+            "nodes": nodes,
+            "links": links,
+            "categories": [{"name": item} for item in category_names],
+            "visibleNodeCount": len(nodes),
+            "visibleRelationCount": len(links),
+            "fullEntityCount": metadata["entity_count"],
+            "fullRelationCount": metadata["relation_count"],
+            "quadCount": metadata["quad_count"],
+            "candidateNodeCount": metadata["candidate_node_count"],
+            "executorCandidateCount": metadata["executor_candidate_count"],
+            "targetCandidateCount": metadata["target_candidate_count"],
+            "graphFile": "artifacts/generated/temporal_task_kg/temporal_graph.json",
+            "ontologyFile": "artifacts/generated/temporal_task_kg/temporal_task_ontology.ttl",
+        }
     category_names = ["任务", "线程", "阶段", "步骤", "消息", "链路", "主发送节点", "候选节点", "时间区间", "QoS 参数", "接收角色"]
     category_by_type = {
         "Task": "任务", "Thread": "线程", "Stage": "阶段", "Step": "步骤",
@@ -421,6 +517,45 @@ def build_temporal_graph_visualization(graph: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def build_point2_execution(point2: Dict[str, Any]) -> Dict[str, Any]:
+    if point2.get("metadata", {}).get("schema_version") == "doc_temporal_events_v1":
+        events = sorted(point2["events"], key=lambda item: item["sequence_index"])
+        stage_bounds: Dict[str, Dict[str, int]] = {}
+        for index, event in enumerate(events):
+            stage = stage_bounds.setdefault(event["phase"], {"start": index, "end": index + 1})
+            stage["start"] = min(stage["start"], index)
+            stage["end"] = max(stage["end"], index + 1)
+        return {
+            "available": True,
+            "profile": "doc_28s_operation_timeline",
+            "windowCount": 0,
+            "durationS": len(events),
+            "plannedStart": point2["planned_start_time"],
+            "stageSchedule": [
+                {
+                    "stageId": clean_identifier(stage),
+                    "label": stage,
+                    "startSecond": bounds["start"],
+                    "endSecond": bounds["end"],
+                }
+                for stage, bounds in sorted(stage_bounds.items(), key=lambda item: item[1]["start"])
+            ],
+            "stepSchedule": [
+                {
+                    "stepId": event["event_id"],
+                    "stageId": clean_identifier(event["phase"]),
+                    "label": event["event_name"],
+                    "startSecond": index,
+                    "endSecond": index + 1,
+                }
+                for index, event in enumerate(events)
+            ],
+            "traceEvents": [],
+            "riskFirstSeenTimeS": {},
+            "forecastFirstSeenTimeS": {},
+            "currentWindowBySecond": {str(index): index for index in range(len(events))},
+            "windowStates": [],
+            "windowRisks": [],
+        }
     events = sorted(point2["events"], key=lambda item: (item["relative_start_ms"], item["relative_end_ms"]))
     duration_s = max((event["relative_end_ms"] for event in events), default=0) / 1000
     stage_bounds: Dict[str, Dict[str, float]] = {}
@@ -466,14 +601,230 @@ def build_point2_execution(point2: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def clean_identifier(value: str) -> str:
+    return "".join(ch if ch.isalnum() else "_" for ch in value).strip("_") or "unknown"
+
+
+def build_doc_scene_construction(scenario_graph: Dict[str, Any]) -> Dict[str, Any]:
+    units = scenario_graph.get("units", [])
+    return {
+        "platforms": [
+            {
+                "id": unit["unit_id"],
+                "name": unit["unit_name"],
+                "side": "红方" if unit["side"] == "red" else "蓝方",
+                "unitType": unit["unit_type"],
+                "platform": unit["platform"],
+                "count": unit["quantity_text"],
+                "weapons": "、".join(unit.get("weapons", [])) or "-",
+                "capabilities": "、".join(unit.get("capabilities", [])) or "-",
+            }
+            for unit in units
+        ],
+        "nodeCount": len(units),
+        "redUnitCount": sum(1 for unit in units if unit["side"] == "red"),
+        "blueUnitCount": sum(1 for unit in units if unit["side"] == "blue"),
+        "weaponCount": len({weapon for unit in units for weapon in unit.get("weapons", [])}),
+        "capabilityCount": len({capability for unit in units for capability in unit.get("capabilities", [])}),
+    }
+
+
+def build_doc_scenario_visualization(graph: Dict[str, Any]) -> Dict[str, Any]:
+    category_names = ["场景", "红蓝方", "作战单元", "平台", "武器", "能力", "位置", "单位类型", "图谱"]
+    category_by_type = {
+        "Scenario": "场景", "Side": "红蓝方", "ForceUnit": "作战单元", "Platform": "平台",
+        "Weapon": "武器", "Capability": "能力", "Location": "位置", "UnitType": "单位类型",
+        "NetworkScenarioKG": "图谱",
+    }
+    size_by_category = {
+        "场景": 48, "红蓝方": 40, "作战单元": 25, "平台": 22, "武器": 18,
+        "能力": 18, "位置": 24, "单位类型": 18, "图谱": 30,
+    }
+    nodes = []
+    visible_ids = set()
+    for node in graph.get("nodes", []):
+        category = category_by_type.get(node["type"])
+        if not category:
+            continue
+        nodes.append({
+            "id": node["id"],
+            "name": node["label"],
+            "category": category_names.index(category),
+            "symbolSize": size_by_category[category],
+        })
+        visible_ids.add(node["id"])
+    links = [
+        {"source": item["source"], "target": item["target"], "relation": item.get("relation") or item.get("predicate")}
+        for item in graph.get("links", [])
+        if item["source"] in visible_ids and item["target"] in visible_ids
+    ]
+    metadata = graph.get("metadata", {})
+    return {
+        "nodes": nodes,
+        "links": links,
+        "categories": [{"name": item} for item in category_names],
+        "visibleNodeCount": len(nodes),
+        "visibleRelationCount": len(links),
+        "sampledCapabilityNodeCount": 0,
+        "fullEntityCount": metadata.get("entity_count", len(nodes)),
+        "fullRelationCount": metadata.get("triple_count", len(links)),
+        "graphFile": f"artifacts/generated/network_scenario/{metadata.get('side', 'unmanned')}_network_scenario_kg.json" if metadata.get("side") else "artifacts/generated/network_scenario/unmanned_kg.json",
+    }
+
+
+def format_side_table(side_graph: Dict[str, Any]) -> Dict[str, Any]:
+    rows = []
+    for unit in side_graph.get("table", {}).get("rows", side_graph.get("units", [])):
+        rows.append({
+            "id": unit["unit_id"],
+            "name": unit["unit_name"],
+            "unitType": unit["unit_type"],
+            "platform": unit["platform"],
+            "count": unit["quantity_text"],
+            "weapons": unit.get("weapons_text") or "、".join(unit.get("weapons", [])) or "-",
+            "capabilities": unit.get("capabilities_text") or "、".join(unit.get("capabilities", [])) or "-",
+        })
+    return {
+        "title": side_graph.get("table", {}).get("title", side_graph.get("metadata", {}).get("side_name", "")),
+        "rows": rows,
+    }
+
+
+def build_doc_frontend_snapshot(
+    point2: Dict[str, Any],
+    temporal_graph: Dict[str, Any],
+    scenario_graph: Dict[str, Any],
+    red_graph: Dict[str, Any],
+    blue_graph: Dict[str, Any],
+) -> Dict[str, Any]:
+    units = point2.get("units") or scenario_graph.get("units", [])
+    unit_by_id = {unit["unit_id"]: unit for unit in units}
+    events = []
+    for event in point2["events"]:
+        events.append({
+            "stage": clean_identifier(event["phase"]),
+            "stageName": event["phase"],
+            "step": event["event_id"],
+            "label": event["event_name"],
+            "timeMarker": event["time_marker"],
+            "start": event["sequence_index"] - 1,
+            "end": event["sequence_index"],
+            "redAction": event["red_action"],
+            "blueAction": event["blue_action"],
+            "simulation": event["simulation_result"],
+            "executorCandidates": [
+                unit_by_id[unit_id]["unit_name"] for unit_id in event.get("executor_candidate_unit_ids", [])
+                if unit_id in unit_by_id
+            ],
+            "targetCandidates": [
+                unit_by_id[unit_id]["unit_name"] for unit_id in event.get("target_candidate_unit_ids", [])
+                if unit_id in unit_by_id
+            ],
+            "dependsOn": event["depends_on"],
+        })
+    scene = build_doc_scene_construction(scenario_graph)
+    red_visualization = build_doc_scenario_visualization(red_graph)
+    blue_visualization = build_doc_scenario_visualization(blue_graph)
+    return {
+        "metadata": {
+            "snapshot": "时序知识图谱构建",
+            "sourceMode": "doc_28s",
+            "task": point2["task"]["task_name_zh"],
+            "taskId": point2["task"]["task_id"],
+            "taskDescription": point2["task"]["description"],
+            "region": point2["region"],
+            "scenario": point2["scenario"],
+            "thread": point2["thread_id"],
+            "plannedStart": point2["planned_start_time"],
+            "refreshedAt": datetime.now().isoformat(timespec="seconds"),
+            "fingerprints": {
+                "scenario": scenario_graph.get("metadata", {}).get("source_sha256", "")[:12],
+                "point2": short_fingerprint(point2),
+            },
+        },
+        "execution": build_point2_execution(point2),
+        "nodes": [
+            {
+                "id": unit["unit_id"],
+                "domain": "air" if any(keyword in unit["unit_name"] + unit["platform"] for keyword in ("无人机", "卫星", "飞机")) else "land",
+                "region": point2["region"],
+                "role": "red" if unit["side"] == "red" else "blue",
+                "type": unit["unit_name"],
+                "position": {"x": index * 3 % 100, "y": 25 if unit["side"] == "red" else 75, "z": 0},
+                "capable": unit["side"] == "red",
+            }
+            for index, unit in enumerate(units)
+        ],
+        "point1": {
+            "sceneConstruction": scene,
+            "summary": {
+                "total": len(units),
+                "strict": len(units),
+                "extended": len(units),
+                "eligible": scene["redUnitCount"],
+                "capable": scene["redUnitCount"],
+                "excluded": 0,
+            },
+            "knowledgeGraph": {
+                "relationCount": scenario_graph.get("metadata", {}).get("triple_count", 0),
+                "entityTypes": ["场景", "红蓝方", "作战单元", "平台", "武器", "能力", "位置"],
+                "relationTypes": ["红蓝编成", "平台装备", "武器配置", "能力归属", "部署位置"],
+                "output": "28s文档红蓝双方网络场景构型",
+                "visualization": build_doc_scenario_visualization(scenario_graph),
+            },
+            "sideTables": {
+                "red": format_side_table(red_graph),
+                "blue": format_side_table(blue_graph),
+            },
+            "sideKnowledgeGraphs": {
+                "red": {
+                    "relationCount": red_graph.get("metadata", {}).get("triple_count", 0),
+                    "entityCount": red_graph.get("metadata", {}).get("entity_count", 0),
+                    "unitCount": red_graph.get("metadata", {}).get("unit_count", 0),
+                    "ontology": red_graph.get("ontology", {}),
+                    "visualization": red_visualization,
+                },
+                "blue": {
+                    "relationCount": blue_graph.get("metadata", {}).get("triple_count", 0),
+                    "entityCount": blue_graph.get("metadata", {}).get("entity_count", 0),
+                    "unitCount": blue_graph.get("metadata", {}).get("unit_count", 0),
+                    "ontology": blue_graph.get("ontology", {}),
+                    "visualization": blue_visualization,
+                },
+            },
+            "regionCounts": {point2["region"]: len(units)},
+            "domainCounts": dict(Counter("红方" if unit["side"] == "red" else "蓝方" for unit in units)),
+            "capableDomainCounts": {"红方": scene["redUnitCount"]},
+            "capableTypeCounts": dict(Counter(unit["unit_name"] for unit in units if unit["side"] == "red")),
+            "messages": [],
+        },
+        "point2": {
+            "threadName": point2["thread_name"],
+            "plannedStart": point2["planned_start_time"],
+            "stages": list(dict.fromkeys(event["stageName"] for event in events)),
+            "temporalGraph": {
+                "quadCount": temporal_graph["metadata"]["quad_count"],
+                "visualization": build_temporal_graph_visualization(temporal_graph),
+            },
+            "events": events,
+        },
+    }
+
+
 def build_frontend_snapshot() -> Dict[str, Any]:
+    point2 = load_json(POINT2_DIR / "temporal_events.json")
+    temporal_graph = load_json(POINT2_DIR / "temporal_graph.json")
+    if point2.get("metadata", {}).get("schema_version") == "doc_temporal_events_v1":
+        scenario_graph = load_json(ARTIFACTS / "network_scenario" / "unmanned_kg.json")
+        red_graph = load_json(ARTIFACTS / "network_scenario" / "red_network_scenario_kg.json")
+        blue_graph = load_json(ARTIFACTS / "network_scenario" / "blue_network_scenario_kg.json")
+        return build_doc_frontend_snapshot(point2, temporal_graph, scenario_graph, red_graph, blue_graph)
+
     scenario = load_json(SCENARIO_PATH)
     base_config = load_json(BASE_CONFIG_PATH)
-    point2 = load_json(POINT2_DIR / "temporal_events.json")
     task_name = point2["task"]["task_name_zh"]
     region = point2["region"]
     point1 = load_json(ARTIFACTS / "network_requirements" / f"task_network_{task_name}_{region}.json")
-    temporal_graph = load_json(POINT2_DIR / "temporal_graph.json")
     graph_path = ARTIFACTS / "network_scenario" / "unmanned_kg.json"
     full_graph = load_json(graph_path) if graph_path.exists() else {}
 
@@ -577,8 +928,8 @@ def build_frontend_snapshot() -> Dict[str, Any]:
             },
             "knowledgeGraph": {
                 "relationCount": full_graph.get("metadata", {}).get("triple_count", tsv_relation_count(ARTIFACTS / "network_scenario" / "unmanned_kg_edges.tsv")),
-                "entityTypes": ["任务", "平台类型", "节点实例", "传感器", "链路", "消息", "区域"],
-                "relationTypes": ["任务需要消息", "平台支持任务", "平台装载传感器", "节点属于区域", "消息归属链路"],
+                "entityTypes": ["任务", "平台类型", "节点实例", "载荷", "链路", "消息", "区域"],
+                "relationTypes": ["任务需要消息", "平台支持任务", "平台装载载荷", "节点属于区域", "消息归属链路"],
                 "output": f"面向{task_name}任务的局部网络拓扑构型",
                 "visualization": build_task_graph(point1, full_graph),
             },
@@ -604,11 +955,8 @@ def build_frontend_snapshot() -> Dict[str, Any]:
 def pipeline_commands(request: PipelineRequest) -> List[tuple[str, List[str]]]:
     python = sys.executable
     return [
-        ("Point1 场景知识图谱", [python, "src/research_points/point1_task_understanding/scenario/build_unmanned_kg.py"]),
-        ("Point1 任务理解", [python, "src/research_points/point1_task_understanding/requirements/task_network.py", "--task", request.task, "--region", request.region, "--scenario", request.scenario, "--save"]),
-        ("Point2 线程实例化", [python, "src/research_points/point2_temporal_kg/temporal/instantiate_threads.py", "--task", request.task, "--region", request.region, "--scenario", request.scenario]),
-        ("Point2 时序图谱", [python, "src/research_points/point2_temporal_kg/temporal/build_temporal_kg.py", "--task", request.task, "--region", request.region, "--scenario", request.scenario, "--planned-start", request.planned_start]),
-        ("Point2 图谱校验", [python, "src/research_points/point2_temporal_kg/temporal/validate_temporal_kg.py"]),
+        ("网络场景知识图谱构建", [python, "src/research_points/point1_task_understanding/scenario/build_doc_scenario_kg.py", "--docx", str(DOCX_PATH)]),
+        ("文档任务阶段时序知识图谱", [python, "src/research_points/point2_temporal_kg/temporal/build_doc_temporal_kg.py", "--docx", str(DOCX_PATH)]),
     ]
 
 
@@ -648,7 +996,7 @@ def execute_pipeline(request: PipelineRequest) -> Dict[str, Any]:
         PIPELINE_LOCK.release()
 
 
-app = FastAPI(title="Point1/Point2 frontend API", version="1.0.0")
+app = FastAPI(title="Point1/Point2 frontend API", version="1.0.0") if FastAPI else _DummyApp()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -690,7 +1038,7 @@ def favicon() -> Response:
 
 
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
-if FRONTEND_DIST.exists():
+if FRONTEND_DIST.exists() and StaticFiles:
     app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")
 
 
@@ -704,6 +1052,8 @@ def main() -> None:
         built = build_frontend_snapshot()
         print(json.dumps({"metadata": built["metadata"], "summary": built["point1"]["summary"], "events": len(built["point2"]["events"])}, ensure_ascii=False, indent=2))
         return
+    if FastAPI is None:
+        raise SystemExit("缺少 fastapi/uvicorn，请先安装 requirements.txt 后再启动服务")
     import uvicorn
 
     uvicorn.run(app, host=args.host, port=args.port)

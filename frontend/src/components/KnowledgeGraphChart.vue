@@ -38,7 +38,7 @@ export default {
     },
     render () {
       if (!this.chart) return
-      const colors = ['#ffe26a', '#55dcff', '#ff9f6a', '#8e9dff', '#69efae', '#da8cff']
+      const colors = ['#ffe26a', '#55dcff', '#ff9f6a', '#8e9dff', '#69efae', '#da8cff', '#ffcd68', '#7fe2cf', '#c89cff', '#65b8ff']
       const categories = this.graph.categories.map((category, index) => ({
         ...category,
         itemStyle: { color: colors[index] }
@@ -60,15 +60,15 @@ export default {
           data: this.graph.nodes.map(node => ({
             ...node,
             ...this.position(node),
-            label: { show: node.category !== 4 || Math.abs(this.hash(node.id)) % 5 === 0 },
+            label: { show: node.category <= 2 || node.category === 8 },
             itemStyle: { color: colors[node.category], shadowBlur: 10, shadowColor: colors[node.category] }
           })),
           links: this.graph.links,
-          label: { color: '#caefff', fontSize: 12, position: 'right', distance: 5 },
+          label: { color: '#caefff', fontSize: 9, position: 'right', distance: 4 },
           edgeSymbol: ['none', 'arrow'],
           edgeSymbolSize: 6,
           lineStyle: { color: 'source', opacity: 0.5, curveness: 0.08 },
-          edgeLabel: { show: false, color: '#72b8d5', fontSize: 9, formatter: item => item.data.relation },
+          edgeLabel: { show: false, color: '#72b8d5', fontSize: 8, formatter: item => item.data.relation },
           emphasis: {
             focus: 'adjacency',
             label: { show: true },

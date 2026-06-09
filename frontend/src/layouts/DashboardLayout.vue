@@ -5,17 +5,16 @@
       <img :src="headBg" class="dashboard-header__bg">
       <img :src="xidianLogo" class="dashboard-header__logo">
       <div>
-        <h1>任务网络计划时序知识图谱平台</h1>
-        <p>面向任务理解、网络需求映射与任务线程时序建模</p>
+        <h1>无人作战仿真平台</h1>
+        <p>面向网络场景知识图谱与时序知识图谱构建</p>
       </div>
       <div v-if="snapshot" class="snapshot-tag">
-        <i></i>{{ snapshot.metadata.snapshot }}
-        <small>{{ snapshot.metadata.task }} / {{ snapshot.metadata.region }} 区</small>
+        <i></i>时序知识图谱构建
+        <small>红蓝双方边境无人作战</small>
       </div>
     </header>
     <nav class="dashboard-nav">
-      <router-link to="/" exact>全局总览</router-link>
-      <router-link to="/point1">Point 1 任务理解</router-link>
+      <router-link to="/point1">Point 1 网络场景</router-link>
       <router-link to="/point2">Point 2 时序图谱</router-link>
     </nav>
     <OnlineControlBar />
