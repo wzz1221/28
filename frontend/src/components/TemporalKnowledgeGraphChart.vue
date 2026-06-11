@@ -1,7 +1,7 @@
 <template>
   <div class="temporal-kg">
     <div class="temporal-kg__toolbar">
-      <span>完整候选节点已加载，拖拽节点 / 滚轮缩放 / 悬停查看关系</span>
+      <span>某个阶段发生了什么事件、属于什么行动类型、由哪些红方单元可能执行、可能作用到哪些蓝方目标、造成什么状态变化。</span>
       <button @click="showCandidates = !showCandidates">{{ showCandidates ? '隐藏候选关系' : '显示候选关系' }}</button>
     </div>
     <div ref="chart" class="temporal-kg__chart"></div>
@@ -23,8 +23,8 @@ export default {
   mounted () {
     this.chart = echarts.init(this.$refs.chart)
     this.chart.on('click', item => {
-      if (item.dataType === 'node' && item.data.id.indexOf('Step:') === 0) {
-        this.$emit('select-step', item.data.id.slice(5))
+      if (item.dataType === 'node' && item.data.id.indexOf('Event:') === 0) {
+        this.$emit('select-step', item.data.id.slice(6))
       }
     })
     this.render()
@@ -46,17 +46,28 @@ export default {
     highlightSelectedStep () {
       if (!this.chart) return
       const visibleNodes = this.visibleNodes()
-      const dataIndex = visibleNodes.findIndex(node => node.id === `Step:${this.selectedStep}`)
+      const dataIndex = visibleNodes.findIndex(node => node.id === `Event:${this.selectedStep}`)
       this.chart.dispatchAction({ type: 'downplay', seriesIndex: 0 })
       if (dataIndex >= 0) this.chart.dispatchAction({ type: 'highlight', seriesIndex: 0, dataIndex })
     },
     visibleNodes () {
-      return this.showCandidates ? this.graph.nodes : this.graph.nodes.filter(node => !node.candidate || node.selected)
+      const hiddenCategories = new Set(['线程', '仿真结果'])
+      const nodes = this.graph.nodes.filter(node => {
+        const category = this.graph.categories[node.category] && this.graph.categories[node.category].name
+        return !hiddenCategories.has(category)
+      })
+      return this.showCandidates ? nodes : nodes.filter(node => !node.candidate)
+    },
+    labelVisible (node) {
+      const category = this.graph.categories[node.category] && this.graph.categories[node.category].name
+      if (category === '红方行动' || category === '蓝方行动') return false
+      return !node.candidate || node.selected
     },
     render () {
       if (!this.chart) return
-      const colors = ['#ffe26a', '#69efae', '#8e9dff', '#55dcff', '#ff9f6a', '#da8cff', '#ffcd68', '#537a96', '#65b8ff', '#7fe2cf', '#c89cff']
-      const categories = this.graph.categories.map((category, index) => ({
+      const hiddenCategories = new Set(['线程', '仿真结果'])
+      const colors = ['#ffe26a', '#69efae', '#47c7ff', '#ffc0cb', '#b98cff', '#ffb347', '#8e9dff', '#ff4d5f', '#2f75ff', '#9aa3ad', '#5968d6']
+      const categories = this.graph.categories.filter(category => !hiddenCategories.has(category.name)).map((category, index) => ({
         ...category,
         itemStyle: { color: colors[index] }
       }))
@@ -68,9 +79,9 @@ export default {
         tooltip: {
           formatter: item => item.dataType === 'edge'
             ? `${item.data.source}<br/>${item.data.relation}<br/>${item.data.target}`
-            : `${item.name}<br/>${this.graph.categories[item.data.category].name}`
+            : item.name
         },
-        legend: [{ bottom: 0, type: 'scroll', textStyle: { color: '#8ebbd3' }, data: this.graph.categories.map(item => item.name) }],
+        legend: [{ bottom: 0, type: 'scroll', textStyle: { color: '#8ebbd3' }, data: categories.map(item => item.name) }],
         series: [{
           type: 'graph',
           layout: 'force',
@@ -79,7 +90,7 @@ export default {
           categories,
           data: visibleNodes.map(node => ({
             ...node,
-            label: { show: !node.candidate || node.selected },
+            label: { show: this.labelVisible(node) },
             itemStyle: {
               color: colors[node.category],
               opacity: node.candidate && !node.selected ? 0.58 : 1,

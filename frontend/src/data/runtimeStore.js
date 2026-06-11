@@ -158,18 +158,20 @@ function stopExecutionPlayback () {
 function startExecutionPlayback () {
   stopExecutionPlayback()
   if (!state.execution.durationS) return
-  state.execution.currentSecond = 0
-  state.execution.currentTimeS = 0
+  if (state.execution.currentTimeS >= state.execution.durationS) {
+    state.execution.currentSecond = 0
+    state.execution.currentTimeS = 0
+  }
   state.execution.playing = true
   state.playbackTimer = window.setInterval(() => {
     if (state.execution.currentTimeS >= state.execution.durationS) {
       stopExecutionPlayback()
       return
     }
-    const nextTime = Math.min(state.execution.durationS, Number((state.execution.currentTimeS + 0.1).toFixed(1)))
+    const nextTime = Math.min(state.execution.durationS, Number((state.execution.currentTimeS + 0.05).toFixed(2)))
     state.execution.currentTimeS = nextTime
     state.execution.currentSecond = Math.floor(nextTime)
-  }, 100)
+  }, 50)
 }
 
 function setExecutionSecond (second) {

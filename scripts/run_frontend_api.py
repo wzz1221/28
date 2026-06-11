@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import threading
@@ -79,7 +80,9 @@ SCENARIO_PATH = (
 )
 BASE_CONFIG_PATH = SCENARIO_PATH.with_name("01_base_config.json")
 POINT2_DIR = ARTIFACTS / "temporal_task_kg"
-DOCX_PATH = Path.home() / ".codex" / "attachments" / "a659391e-367d-465d-9709-8c4aab097052" / "28s - 副本.docx"
+VALIDATION_JSON_PATH = POINT2_DIR / "validation_report.json"
+NEO4J_CYPHER_PATH = ARTIFACTS / "neo4j" / "project_background_import.cypher"
+DOCX_PATH = Path.home() / ".codex" / "attachments" / "ac093e9d-896e-457c-89aa-205373662aad" / "项目背景.docx"
 
 STAGE_NAMES = {
     "find": "发现",
@@ -195,6 +198,11 @@ def tsv_relation_count(path: Path) -> int:
         return 0
     with path.open("r", encoding="utf-8") as handle:
         return max(sum(1 for line in handle if line.strip()) - 1, 0)
+
+
+def quantity_total(value: Any) -> int:
+    matches = re.findall(r"\d+", str(value or ""))
+    return sum(int(item) for item in matches) if matches else 0
 
 
 def short_time(value: str) -> str:
@@ -401,14 +409,16 @@ def build_scene_construction(config: Dict[str, Any], scenario: Dict[str, Any]) -
 def build_temporal_graph_visualization(graph: Dict[str, Any]) -> Dict[str, Any]:
     """Expose the complete candidate-node graph while keeping literal instants out of the visual canvas."""
     if graph.get("metadata", {}).get("schema_version") == "doc_temporal_graph_v1":
-        category_names = ["任务", "线程", "阶段", "事件", "红方行动", "蓝方行动", "仿真结果", "执行候选", "目标候选"]
+        category_names = ["任务", "阶段", "时间", "事件", "行动类型", "作战状态", "影响能力", "红方行动", "蓝方行动", "执行候选", "目标候选"]
         category_by_type = {
-            "Task": "任务", "Thread": "线程", "Phase": "阶段", "Event": "事件",
-            "RedAction": "红方行动", "BlueAction": "蓝方行动", "SimulationResult": "仿真结果",
+            "Task": "任务", "Phase": "阶段", "TimeMarker": "时间", "Event": "事件",
+            "RedAction": "红方行动", "BlueAction": "蓝方行动",
+            "ActionType": "行动类型", "State": "作战状态", "Capability": "影响能力",
         }
         size_by_category = {
-            "任务": 46, "线程": 42, "阶段": 35, "事件": 31, "红方行动": 24,
-            "蓝方行动": 24, "仿真结果": 22, "执行候选": 18, "目标候选": 18,
+            "任务": 46, "阶段": 35, "时间": 26, "事件": 31, "行动类型": 25,
+            "作战状态": 26, "影响能力": 18, "红方行动": 24, "蓝方行动": 24,
+            "执行候选": 18, "目标候选": 18,
         }
         nodes = []
         visible_ids = set()
@@ -451,6 +461,9 @@ def build_temporal_graph_visualization(graph: Dict[str, Any]) -> Dict[str, Any]:
             "candidateNodeCount": metadata["candidate_node_count"],
             "executorCandidateCount": metadata["executor_candidate_count"],
             "targetCandidateCount": metadata["target_candidate_count"],
+            "timeNodeCount": sum(1 for node in nodes if category_names[node["category"]] == "时间"),
+            "stateNodeCount": metadata.get("state_node_count", 0),
+            "actionTypeCount": metadata.get("action_type_count", 0),
             "graphFile": "artifacts/generated/temporal_task_kg/temporal_graph.json",
             "ontologyFile": "artifacts/generated/temporal_task_kg/temporal_task_ontology.ttl",
         }
@@ -518,17 +531,20 @@ def build_temporal_graph_visualization(graph: Dict[str, Any]) -> Dict[str, Any]:
 
 def build_point2_execution(point2: Dict[str, Any]) -> Dict[str, Any]:
     if point2.get("metadata", {}).get("schema_version") == "doc_temporal_events_v1":
+        seconds_per_step = 3
         events = sorted(point2["events"], key=lambda item: item["sequence_index"])
         stage_bounds: Dict[str, Dict[str, int]] = {}
         for index, event in enumerate(events):
-            stage = stage_bounds.setdefault(event["phase"], {"start": index, "end": index + 1})
-            stage["start"] = min(stage["start"], index)
-            stage["end"] = max(stage["end"], index + 1)
+            start = index * seconds_per_step
+            end = (index + 1) * seconds_per_step
+            stage = stage_bounds.setdefault(event["phase"], {"start": start, "end": end})
+            stage["start"] = min(stage["start"], start)
+            stage["end"] = max(stage["end"], end)
         return {
             "available": True,
-            "profile": "doc_28s_operation_timeline",
+            "profile": "project_background_operation_timeline",
             "windowCount": 0,
-            "durationS": len(events),
+            "durationS": len(events) * seconds_per_step,
             "plannedStart": point2["planned_start_time"],
             "stageSchedule": [
                 {
@@ -544,15 +560,18 @@ def build_point2_execution(point2: Dict[str, Any]) -> Dict[str, Any]:
                     "stepId": event["event_id"],
                     "stageId": clean_identifier(event["phase"]),
                     "label": event["event_name"],
-                    "startSecond": index,
-                    "endSecond": index + 1,
+                    "startSecond": index * seconds_per_step,
+                    "endSecond": (index + 1) * seconds_per_step,
                 }
                 for index, event in enumerate(events)
             ],
             "traceEvents": [],
             "riskFirstSeenTimeS": {},
             "forecastFirstSeenTimeS": {},
-            "currentWindowBySecond": {str(index): index for index in range(len(events))},
+            "currentWindowBySecond": {
+                str(second): min(second // seconds_per_step, len(events) - 1)
+                for second in range(len(events) * seconds_per_step)
+            },
             "windowStates": [],
             "windowRisks": [],
         }
@@ -607,6 +626,8 @@ def clean_identifier(value: str) -> str:
 
 def build_doc_scene_construction(scenario_graph: Dict[str, Any]) -> Dict[str, Any]:
     units = scenario_graph.get("units", [])
+    deployments = scenario_graph.get("deployments", [])
+    constraints = scenario_graph.get("environment_constraints", [])
     return {
         "platforms": [
             {
@@ -626,19 +647,24 @@ def build_doc_scene_construction(scenario_graph: Dict[str, Any]) -> Dict[str, An
         "blueUnitCount": sum(1 for unit in units if unit["side"] == "blue"),
         "weaponCount": len({weapon for unit in units for weapon in unit.get("weapons", [])}),
         "capabilityCount": len({capability for unit in units for capability in unit.get("capabilities", [])}),
+        "deploymentCount": len(deployments),
+        "environmentConstraintCount": len(constraints),
+        "deployments": deployments,
+        "environmentConstraints": constraints,
     }
 
 
 def build_doc_scenario_visualization(graph: Dict[str, Any]) -> Dict[str, Any]:
-    category_names = ["场景", "红蓝方", "作战单元", "平台", "武器", "能力", "位置", "单位类型", "图谱"]
+    category_names = ["场景", "作战方", "作战单元", "部署", "环境", "约束", "平台", "武器", "能力", "位置", "单位类型"]
     category_by_type = {
-        "Scenario": "场景", "Side": "红蓝方", "ForceUnit": "作战单元", "Platform": "平台",
+        "Scenario": "场景", "Side": "作战方", "ForceUnit": "作战单元", "Platform": "平台",
         "Weapon": "武器", "Capability": "能力", "Location": "位置", "UnitType": "单位类型",
-        "NetworkScenarioKG": "图谱",
+        "Deployment": "部署", "Environment": "环境", "Constraint": "约束",
     }
     size_by_category = {
-        "场景": 48, "红蓝方": 40, "作战单元": 25, "平台": 22, "武器": 18,
-        "能力": 18, "位置": 24, "单位类型": 18, "图谱": 30,
+        "场景": 48, "作战方": 40, "作战单元": 25, "部署": 25, "环境": 24,
+        "约束": 22, "平台": 22, "武器": 18, "能力": 18, "位置": 24,
+        "单位类型": 18,
     }
     nodes = []
     visible_ids = set()
@@ -681,12 +707,253 @@ def format_side_table(side_graph: Dict[str, Any]) -> Dict[str, Any]:
             "unitType": unit["unit_type"],
             "platform": unit["platform"],
             "count": unit["quantity_text"],
+            "quantity": quantity_total(unit["quantity_text"]),
             "weapons": unit.get("weapons_text") or "、".join(unit.get("weapons", [])) or "-",
             "capabilities": unit.get("capabilities_text") or "、".join(unit.get("capabilities", [])) or "-",
         })
     return {
         "title": side_graph.get("table", {}).get("title", side_graph.get("metadata", {}).get("side_name", "")),
         "rows": rows,
+        "typeCount": len(rows),
+        "totalQuantity": sum(row["quantity"] for row in rows),
+    }
+
+
+LOOP_STAGE_DEFINITIONS = [
+    ("reconnaissance", "侦察", {"reconnaissance"}),
+    ("communication", "通信", {"communication_recovery", "command_and_deploy"}),
+    ("strike", "打击", {"fire_strike", "pursuit_control"}),
+    ("assessment", "评估", {"battle_damage_assessment"}),
+    ("reconfiguration", "重构", {"damage_reorganization"}),
+]
+
+
+def build_operation_loop(events: List[Dict[str, Any]]) -> Dict[str, Any]:
+    stages = []
+    for stage_id, label, action_type_ids in LOOP_STAGE_DEFINITIONS:
+        matched = [event for event in events if event.get("actionTypeId") in action_type_ids]
+        stages.append({
+            "id": stage_id,
+            "label": label,
+            "eventCount": len(matched),
+            "events": [
+                {
+                    "step": event["step"],
+                    "timeMarker": event["timeMarker"],
+                    "label": event["label"],
+                    "stageName": event["stageName"],
+                }
+                for event in matched
+            ],
+        })
+    links = [
+        {"source": stages[index]["id"], "target": stages[(index + 1) % len(stages)]["id"]}
+        for index in range(len(stages))
+    ]
+    return {
+        "stages": stages,
+        "links": links,
+        "coveredEventCount": sum(stage["eventCount"] for stage in stages),
+    }
+
+
+def build_reconfiguration_events(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    result = []
+    for event in events:
+        text = " ".join([
+            event.get("label", ""),
+            event.get("redAction", ""),
+            event.get("blueAction", ""),
+            event.get("simulation", ""),
+            " ".join(item.get("description", "") for item in event.get("stateChanges", [])),
+        ])
+        if event.get("actionTypeId") == "damage_reorganization" or any(keyword in text for keyword in ("动态重构", "重分配", "重新分配", "失控", "通信链路受到干扰")):
+            result.append({
+                "step": event["step"],
+                "timeMarker": event["timeMarker"],
+                "label": event["label"],
+                "stageName": event["stageName"],
+                "reason": event.get("simulation") or "触发动态重构",
+                "stateChanges": event.get("stateChanges", []),
+            })
+    return result
+
+
+def build_doc_search_index(
+    events: List[Dict[str, Any]],
+    units: List[Dict[str, Any]],
+    scenario_graph: Dict[str, Any],
+) -> Dict[str, Any]:
+    event_rows = [
+        {
+            "id": event["step"],
+            "kind": "event",
+            "label": event["label"],
+            "timeMarker": event["timeMarker"],
+            "stageName": event["stageName"],
+            "actionType": event.get("actionType", ""),
+            "text": " ".join([
+                event["label"],
+                event["timeMarker"],
+                event["stageName"],
+                event.get("actionType", ""),
+                event.get("redAction", ""),
+                event.get("blueAction", ""),
+                event.get("simulation", ""),
+                " ".join(event.get("executorCandidates", [])),
+                " ".join(event.get("targetCandidates", [])),
+                " ".join(item.get("description", "") for item in event.get("stateChanges", [])),
+            ]),
+        }
+        for event in events
+    ]
+    unit_rows = [
+        {
+            "id": unit["unit_id"],
+            "kind": "unit",
+            "label": unit["unit_name"],
+            "side": "红方" if unit["side"] == "red" else "蓝方",
+            "unitType": unit["unit_type"],
+            "platform": unit["platform"],
+            "capabilities": unit.get("capabilities", []),
+            "text": " ".join([
+                unit["unit_name"],
+                "红方" if unit["side"] == "red" else "蓝方",
+                unit["unit_type"],
+                unit["platform"],
+                " ".join(unit.get("weapons", [])),
+                " ".join(unit.get("capabilities", [])),
+            ]),
+        }
+        for unit in units
+    ]
+    constraint_rows = [
+        {
+            "id": item["constraint_id"],
+            "kind": "constraint",
+            "label": item["label"],
+            "environment": item["environment"],
+            "capabilities": item.get("affected_capabilities", []),
+            "text": " ".join([
+                item["label"],
+                item["environment"],
+                " ".join(item.get("effects", [])),
+                " ".join(item.get("affected_capabilities", [])),
+            ]),
+        }
+        for item in scenario_graph.get("environment_constraints", [])
+    ]
+    return {
+        "events": event_rows,
+        "entities": unit_rows + constraint_rows,
+        "eventCount": len(event_rows),
+        "entityCount": len(unit_rows) + len(constraint_rows),
+    }
+
+
+def build_analysis_queries(events: List[Dict[str, Any]], units: List[Dict[str, Any]], scenario_graph: Dict[str, Any]) -> List[Dict[str, Any]]:
+    def event_hit(*keywords: str) -> List[Dict[str, Any]]:
+        result = []
+        for event in events:
+            text = " ".join([
+                event.get("label", ""),
+                event.get("redAction", ""),
+                event.get("blueAction", ""),
+                event.get("simulation", ""),
+                event.get("actionType", ""),
+                " ".join(event.get("targetCandidates", [])),
+                " ".join(event.get("executorCandidates", [])),
+                " ".join(item.get("description", "") for item in event.get("stateChanges", [])),
+            ])
+            if any(keyword in text for keyword in keywords):
+                result.append({"timeMarker": event["timeMarker"], "label": event["label"], "stageName": event["stageName"]})
+        return result
+
+    def unit_hit(side: str | None, *keywords: str) -> List[str]:
+        names = []
+        for unit in units:
+            text = " ".join([unit["unit_name"], unit["platform"], unit["unit_type"], " ".join(unit.get("weapons", [])), " ".join(unit.get("capabilities", []))])
+            if side and unit["side"] != side:
+                continue
+            if any(keyword in text for keyword in keywords):
+                names.append(unit["unit_name"])
+        return list(dict.fromkeys(names))
+
+    phase_to_red_executors: Dict[str, set[str]] = {}
+    for event in events:
+        phase_to_red_executors.setdefault(event["stageName"], set()).update(event.get("executorCandidates", []))
+
+    environment_constraints = scenario_graph.get("environment_constraints", [])
+    return [
+        {
+            "id": "red_equipment_by_phase",
+            "question": "某一阶段红方主要使用哪些装备？",
+            "answer": [
+                {"stageName": stage, "executors": sorted(executors)}
+                for stage, executors in phase_to_red_executors.items()
+            ],
+        },
+        {
+            "id": "key_blue_targets",
+            "question": "哪些蓝方目标是重点打击对象？",
+            "answer": unit_hit("blue", "指挥所", "通信节点", "雷达", "防空", "高炮", "地空导弹", "炮兵", "榴弹"),
+            "evidenceEvents": event_hit("指挥所", "通信节点", "雷达", "防空", "火炮", "炮兵"),
+        },
+        {
+            "id": "reconfiguration_triggers",
+            "question": "哪些事件触发了动态重构？",
+            "answer": event_hit("动态重构", "重分配", "重新分配", "失控", "通信链路受到干扰"),
+        },
+        {
+            "id": "communication_recovery_units",
+            "question": "通信链路受干扰后由哪些单元恢复？",
+            "answer": unit_hit("red", "旋翼无人机", "通信节点车", "指挥车", "数据链", "电台"),
+            "evidenceEvents": event_hit("通信恢复", "中继", "通信链路恢复"),
+        },
+        {
+            "id": "target_timing",
+            "question": "防空、雷达、通信节点分别在哪些时刻被打击？",
+            "answer": {
+                "防空": event_hit("防空", "高炮", "地空导弹"),
+                "雷达": event_hit("雷达"),
+                "通信节点": event_hit("通信节点", "通信链路"),
+            },
+        },
+        {
+            "id": "environment_impacts",
+            "question": "哪些环境约束影响无人机、巡飞弹、火箭炮行动？",
+            "answer": [
+                {
+                    "label": item["label"],
+                    "environment": item["environment"],
+                    "effects": item.get("effects", []),
+                    "affectedCapabilities": item.get("affected_capabilities", []),
+                }
+                for item in environment_constraints
+                if any(keyword in " ".join([item["label"], item["environment"], " ".join(item.get("effects", [])), " ".join(item.get("affected_capabilities", []))]) for keyword in ("无人机", "巡飞弹", "火箭", "低空", "侦察", "火力打击", "通信中继"))
+            ],
+        },
+    ]
+
+
+def load_doc_validation_summary() -> Dict[str, Any]:
+    if not VALIDATION_JSON_PATH.exists():
+        return {"available": False, "passed": False, "summary": {}, "errors": []}
+    report = load_json(VALIDATION_JSON_PATH)
+    return {
+        "available": True,
+        "passed": report.get("passed", False),
+        "summary": report.get("summary", {}),
+        "errors": report.get("errors", []),
+        "reportFile": "artifacts/generated/temporal_task_kg/validation_report.md",
+    }
+
+
+def load_neo4j_export_summary() -> Dict[str, Any]:
+    return {
+        "available": NEO4J_CYPHER_PATH.exists(),
+        "cypherFile": "artifacts/generated/neo4j/project_background_import.cypher",
+        "sizeBytes": NEO4J_CYPHER_PATH.stat().st_size if NEO4J_CYPHER_PATH.exists() else 0,
     }
 
 
@@ -712,6 +979,17 @@ def build_doc_frontend_snapshot(
             "redAction": event["red_action"],
             "blueAction": event["blue_action"],
             "simulation": event["simulation_result"],
+            "actionType": event.get("action_type_label", ""),
+            "actionTypeId": event.get("action_type_id", ""),
+            "stateChanges": [
+                {
+                    "id": item["state_id"],
+                    "label": item["label"],
+                    "description": item["description"],
+                    "affectedCapabilities": item.get("affected_capabilities", []),
+                }
+                for item in event.get("state_changes", [])
+            ],
             "executorCandidates": [
                 unit_by_id[unit_id]["unit_name"] for unit_id in event.get("executor_candidate_unit_ids", [])
                 if unit_id in unit_by_id
@@ -725,10 +1003,18 @@ def build_doc_frontend_snapshot(
     scene = build_doc_scene_construction(scenario_graph)
     red_visualization = build_doc_scenario_visualization(red_graph)
     blue_visualization = build_doc_scenario_visualization(blue_graph)
+    red_table = format_side_table(red_graph)
+    blue_table = format_side_table(blue_graph)
+    scene["redUnitCount"] = red_table["totalQuantity"]
+    scene["blueUnitCount"] = blue_table["totalQuantity"]
+    operation_loop = build_operation_loop(events)
+    reconfiguration_events = build_reconfiguration_events(events)
+    search_index = build_doc_search_index(events, units, scenario_graph)
+    analysis_queries = build_analysis_queries(events, units, scenario_graph)
     return {
         "metadata": {
             "snapshot": "时序知识图谱构建",
-            "sourceMode": "doc_28s",
+            "sourceMode": "project_background",
             "task": point2["task"]["task_name_zh"],
             "taskId": point2["task"]["task_id"],
             "taskDescription": point2["task"]["description"],
@@ -758,36 +1044,38 @@ def build_doc_frontend_snapshot(
         "point1": {
             "sceneConstruction": scene,
             "summary": {
-                "total": len(units),
+                "total": red_table["totalQuantity"] + blue_table["totalQuantity"],
                 "strict": len(units),
                 "extended": len(units),
-                "eligible": scene["redUnitCount"],
-                "capable": scene["redUnitCount"],
+                "eligible": red_table["totalQuantity"],
+                "capable": red_table["totalQuantity"],
                 "excluded": 0,
             },
             "knowledgeGraph": {
                 "relationCount": scenario_graph.get("metadata", {}).get("triple_count", 0),
-                "entityTypes": ["场景", "红蓝方", "作战单元", "平台", "武器", "能力", "位置"],
-                "relationTypes": ["红蓝编成", "平台装备", "武器配置", "能力归属", "部署位置"],
-                "output": "28s文档红蓝双方网络场景构型",
+                "entityTypes": ["场景", "作战方", "作战单元", "部署", "环境", "约束", "平台", "武器", "能力", "位置"],
+                "relationTypes": ["红蓝编成", "平台装备", "武器配置", "能力归属", "部署位置", "环境约束", "能力影响"],
+                "output": "项目背景文档红蓝双方网络场景构型",
                 "visualization": build_doc_scenario_visualization(scenario_graph),
             },
             "sideTables": {
-                "red": format_side_table(red_graph),
-                "blue": format_side_table(blue_graph),
+                "red": red_table,
+                "blue": blue_table,
             },
             "sideKnowledgeGraphs": {
                 "red": {
                     "relationCount": red_graph.get("metadata", {}).get("triple_count", 0),
                     "entityCount": red_graph.get("metadata", {}).get("entity_count", 0),
-                    "unitCount": red_graph.get("metadata", {}).get("unit_count", 0),
+                    "unitCount": red_table["totalQuantity"],
+                    "typeCount": red_table["typeCount"],
                     "ontology": red_graph.get("ontology", {}),
                     "visualization": red_visualization,
                 },
                 "blue": {
                     "relationCount": blue_graph.get("metadata", {}).get("triple_count", 0),
                     "entityCount": blue_graph.get("metadata", {}).get("entity_count", 0),
-                    "unitCount": blue_graph.get("metadata", {}).get("unit_count", 0),
+                    "unitCount": blue_table["totalQuantity"],
+                    "typeCount": blue_table["typeCount"],
                     "ontology": blue_graph.get("ontology", {}),
                     "visualization": blue_visualization,
                 },
@@ -802,6 +1090,15 @@ def build_doc_frontend_snapshot(
             "threadName": point2["thread_name"],
             "plannedStart": point2["planned_start_time"],
             "stages": list(dict.fromkeys(event["stageName"] for event in events)),
+            "stateChangeCount": point2.get("state_change_count", sum(len(event.get("stateChanges", [])) for event in events)),
+            "actionTypes": list(dict.fromkeys(event.get("actionType", "") for event in events if event.get("actionType"))),
+            "environmentConstraints": scenario_graph.get("environment_constraints", []),
+            "operationLoop": operation_loop,
+            "reconfigurationEvents": reconfiguration_events,
+            "searchIndex": search_index,
+            "analysisQueries": analysis_queries,
+            "validation": load_doc_validation_summary(),
+            "neo4jExport": load_neo4j_export_summary(),
             "temporalGraph": {
                 "quadCount": temporal_graph["metadata"]["quad_count"],
                 "visualization": build_temporal_graph_visualization(temporal_graph),
@@ -957,6 +1254,8 @@ def pipeline_commands(request: PipelineRequest) -> List[tuple[str, List[str]]]:
     return [
         ("网络场景知识图谱构建", [python, "src/research_points/point1_task_understanding/scenario/build_doc_scenario_kg.py", "--docx", str(DOCX_PATH)]),
         ("文档任务阶段时序知识图谱", [python, "src/research_points/point2_temporal_kg/temporal/build_doc_temporal_kg.py", "--docx", str(DOCX_PATH)]),
+        ("项目背景图谱校验报告", [python, "src/research_points/point2_temporal_kg/temporal/validate_doc_temporal_kg.py"]),
+        ("Neo4j Cypher 导出", [python, "scripts/export_project_background_to_neo4j.py"]),
     ]
 
 

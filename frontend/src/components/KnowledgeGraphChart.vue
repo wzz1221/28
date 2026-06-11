@@ -48,7 +48,7 @@ export default {
         tooltip: {
           formatter: item => item.dataType === 'edge'
             ? `${item.data.source}<br/>${item.data.relation}<br/>${item.data.target}`
-            : `${item.name}<br/>${this.graph.categories[item.data.category].name}`
+            : item.name
         },
         legend: [{ bottom: 0, textStyle: { color: '#8ebbd3' }, data: this.graph.categories.map(item => item.name) }],
         series: [{

@@ -51,6 +51,60 @@ TARGET_RULES = [
     ("retreat_vehicle", ["后撤车辆", "后撤", "撤退", "退却"], ["装甲", "输送车", "军卡", "指挥车"]),
 ]
 
+ACTION_TYPE_RULES = [
+    ("reconnaissance", "侦察", ["初始侦察", "前出侦察", "抵近侦察", "持续监视", "态势"]),
+    ("planning", "规划", ["方案", "任务规划", "打击计划", "作战方案"]),
+    ("command_and_deploy", "指挥与机动部署", ["任务下达", "机动部署", "进入预定位置"]),
+    ("battle_damage_assessment", "毁伤评估", ["毁伤评估", "评估打击效果", "态势更新"]),
+    ("fire_strike", "火力打击", ["火力打击", "补充打击", "集中打击", "通信节点打击", "指挥所打击", "残敌清除"]),
+    ("damage_reorganization", "受损重组", ["受损", "重编组", "失控", "重新分配"]),
+    ("communication_recovery", "通信恢复", ["通信恢复", "中继", "通信链路恢复"]),
+    ("pursuit_control", "追击夺控", ["追击", "夺控", "后撤目标"]),
+    ("border_blockade", "封控对峙", ["封控", "对峙", "巡逻监视"]),
+]
+
+STATE_CHANGE_RULES = [
+    ("T-K1", "initial_situation_built", "初始战场态势形成，重点目标被标记", ["态势", "目标识别"]),
+    ("T-K2", "strike_plan_generated", "打击计划、兵力编组和机动路线生成", ["指挥控制"]),
+    ("T-K3", "red_units_deployed", "红方无人装备进入预定位置", ["机动运输", "指挥控制"]),
+    ("T-K4", "targets_confirmed_loitering_ready", "目标进一步确认，巡飞弹进入待机状态", ["侦察", "火力打击"]),
+    ("T", "blue_key_nodes_damaged", "蓝方火炮、防空、雷达等关键节点受损，红方开始承受反制", ["火力打击", "防空", "侦察"]),
+    ("T+Y1", "red_force_damaged_replanned", "红方发射单元受损、通信链路受干扰、部分无人机失控，触发动态重构和任务重分配", ["通信中继", "指挥控制", "火力打击"]),
+    ("T+Y2", "communication_restored_blue_recon_degraded", "旋翼无人机建立临时中继，红方通信链路恢复，蓝方侦察能力下降", ["通信中继", "侦察"]),
+    ("T+Y3", "high_value_targets_precise_location_acquired", "获取蓝方反斜面指挥所、通信节点等高价值目标精确位置", ["侦察", "指挥控制"]),
+    ("T+Y4", "blue_command_capability_degraded", "蓝方指挥体系受损并开始收缩防御", ["指挥控制"]),
+    ("T+Y5", "blue_communication_link_damaged", "蓝方通信链路受损，阵地协同能力下降", ["通信中继", "指挥控制"]),
+    ("T+Y6", "residual_targets_reassigned", "态势更新，残余信息战平台和火力点重新分配打击任务", ["侦察", "火力打击", "指挥控制"]),
+    ("T+Y7", "blue_defense_turns_to_retreat", "蓝方由阵地固守转为撤退，红方开始封控要道并打击后撤车辆", ["机动运输", "火力打击"]),
+    ("T+Y8", "red_positions_controlled", "红方完成阵地夺控，接敌线前推", ["机动运输", "火力打击"]),
+    ("T+Y9", "border_blockade_standoff_established", "进入边境封控和持续对峙状态", ["侦察", "作战支援"]),
+]
+
+
+def infer_action_type(event: dict[str, Any]) -> dict[str, str]:
+    event_name = event["event_name"]
+    if "毁伤评估" in event_name:
+        return {"action_type_id": "battle_damage_assessment", "action_type_label": "毁伤评估"}
+    if "通信恢复" in event_name:
+        return {"action_type_id": "communication_recovery", "action_type_label": "通信恢复"}
+    event_text = " ".join([event["event_name"], event["red_action"], event["blue_action"], event["simulation_result"]])
+    for action_id, label, keywords in ACTION_TYPE_RULES:
+        if text_matches(event_text, keywords):
+            return {"action_type_id": action_id, "action_type_label": label}
+    return {"action_type_id": "operation_support", "action_type_label": "作战支援"}
+
+
+def infer_state_changes(event: dict[str, Any]) -> list[dict[str, Any]]:
+    for marker, state_id, description, affected_capabilities in STATE_CHANGE_RULES:
+        if event["time_marker"] == marker:
+            return [{
+                "state_id": state_id,
+                "label": description.split("，", 1)[0],
+                "description": description,
+                "affected_capabilities": affected_capabilities,
+            }]
+    return []
+
 
 def canonical_sha256(payload: Any) -> str:
     encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -150,6 +204,8 @@ def attach_candidates(events: list[dict[str, Any]], units: list[dict[str, Any]])
             "target_rules": target_basis,
             "source": "doc_explicit_units_and_rule_keywords",
         }
+        row.update(infer_action_type(row))
+        row["state_changes"] = infer_state_changes(row)
         enriched.append(row)
     return enriched
 
@@ -165,20 +221,23 @@ def build_events_payload(docx_path: Path = DEFAULT_DOCX_PATH) -> dict[str, Any]:
             "scenario_id": SCENARIO_ID,
             "time_semantics": "relative_document_markers",
             "candidate_selection": "document_units_keyword_rules",
+            "semantic_enrichment": "action_type_and_state_change_rules",
         },
         "task": {
             "task_id": "border_unmanned_operation",
             "task_name_zh": "红蓝双方边境无人作战",
-            "description": "基于28s文档的红蓝双方无人作战场景",
+            "description": "基于项目背景文档的红蓝双方无人作战场景",
         },
         "region": "DZ边境地区",
-        "scenario": "doc_28s_unmanned_operation",
-        "thread_id": "doc_28s_operation_timeline",
-        "thread_name": "28s文档任务阶段时序",
+        "scenario": "project_background_unmanned_operation",
+        "thread_id": "project_background_operation_timeline",
+        "thread_name": "项目背景任务阶段时序",
         "planned_start_time": "202×年10月19日08时",
         "event_count": len(events),
+        "state_change_count": sum(len(event.get("state_changes", [])) for event in events),
         "events": events,
         "units": scenario["document"]["units"],
+        "environment_constraints": scenario["document"].get("environment_constraints", []),
     }
     payload["metadata"]["artifact_fingerprint"] = canonical_sha256(payload)
     return payload
@@ -196,18 +255,29 @@ def build_quads(events_payload: dict[str, Any]) -> list[list[str]]:
     seen: set[tuple[str, str, str, str]] = set()
     task_ref = f"Task:{events_payload['task']['task_id']}"
     thread_ref = f"Thread:{events_payload['thread_id']}"
+    add_quad(quads, seen, task_ref, "has_name", "红蓝无人作战任务", events_payload["planned_start_time"])
+    add_quad(quads, seen, thread_ref, "has_name", events_payload["thread_name"], events_payload["planned_start_time"])
     add_quad(quads, seen, task_ref, "has_thread", thread_ref, events_payload["planned_start_time"])
     for event in events_payload["events"]:
         timestamp = event["time_marker"]
         phase_ref = f"Phase:{clean_id(event['phase'])}"
         event_ref = f"Event:{event['event_id']}"
+        time_ref = f"TimeMarker:{clean_id(event['time_marker'])}"
         red_action_ref = f"RedAction:{event['event_id']}"
         blue_action_ref = f"BlueAction:{event['event_id']}"
         result_ref = f"SimulationResult:{event['event_id']}"
+        action_type_ref = f"ActionType:{event['action_type_id']}"
+        add_quad(quads, seen, task_ref, "has_phase", phase_ref, timestamp)
         add_quad(quads, seen, thread_ref, "has_phase", phase_ref, timestamp)
+        add_quad(quads, seen, phase_ref, "has_name", event["phase"], timestamp)
+        add_quad(quads, seen, phase_ref, "has_time_marker", time_ref, timestamp)
+        add_quad(quads, seen, time_ref, "has_name", event["time_marker"], timestamp)
         add_quad(quads, seen, phase_ref, "contains_event", event_ref, timestamp)
         add_quad(quads, seen, event_ref, "has_name", event["event_name"], timestamp)
         add_quad(quads, seen, event_ref, "at_time_marker", event["time_marker"], timestamp)
+        add_quad(quads, seen, event_ref, "occurs_at", time_ref, timestamp)
+        add_quad(quads, seen, event_ref, "has_action_type", action_type_ref, timestamp)
+        add_quad(quads, seen, action_type_ref, "has_name", event["action_type_label"], timestamp)
         add_quad(quads, seen, event_ref, "has_red_action", red_action_ref, timestamp)
         add_quad(quads, seen, red_action_ref, "has_description", event["red_action"], timestamp)
         add_quad(quads, seen, event_ref, "has_blue_action", blue_action_ref, timestamp)
@@ -222,6 +292,17 @@ def build_quads(events_payload: dict[str, Any]) -> list[list[str]]:
             add_quad(quads, seen, event_ref, "depends_on", f"Event:{dependency}", timestamp)
         for successor in event["precedes"]:
             add_quad(quads, seen, event_ref, "precedes", f"Event:{successor}", timestamp)
+        for state_change in event.get("state_changes", []):
+            state_ref = f"State:{state_change['state_id']}"
+            add_quad(quads, seen, event_ref, "causes_state_change", state_ref, timestamp)
+            add_quad(quads, seen, state_ref, "has_name", state_change["label"], timestamp)
+            add_quad(quads, seen, state_ref, "has_description", state_change["description"], timestamp)
+            if event["action_type_id"] == "damage_reorganization":
+                add_quad(quads, seen, event_ref, "triggers_replanning", state_ref, timestamp)
+            if event["action_type_id"] in {"reconnaissance", "battle_damage_assessment"}:
+                add_quad(quads, seen, event_ref, "updates_situation", state_ref, timestamp)
+            for capability in state_change.get("affected_capabilities", []):
+                add_quad(quads, seen, state_ref, "affects_capability", f"Capability:{clean_id(capability)}", timestamp)
     return quads
 
 
@@ -231,19 +312,35 @@ def entity_type(entity: str) -> str:
 
 def is_entity_ref(value: str) -> bool:
     return entity_type(value) in {
-        "Task", "Thread", "Phase", "Event", "RedAction", "BlueAction", "SimulationResult", "ForceUnit"
+        "Task", "Thread", "Phase", "Event", "TimeMarker", "RedAction", "BlueAction", "SimulationResult",
+        "ForceUnit", "ActionType", "State", "Capability"
     }
 
 
-def entity_label(entity: str, unit_by_id: dict[str, dict[str, Any]]) -> str:
+def entity_label(entity: str, unit_by_id: dict[str, dict[str, Any]], label_by_entity: dict[str, str] | None = None) -> str:
+    if label_by_entity and entity in label_by_entity:
+        return label_by_entity[entity]
     if entity.startswith("ForceUnit:"):
         unit_id = entity.split(":", 1)[1]
         return unit_by_id.get(unit_id, {}).get("unit_name", unit_id)
+    if entity.startswith("Capability:"):
+        return entity.split(":", 1)[1].replace("_", " ")
     return entity.split(":", 1)[-1]
 
 
 def build_temporal_graph(events_payload: dict[str, Any], quads: list[list[str]]) -> dict[str, Any]:
     unit_by_id = {unit["unit_id"]: unit for unit in events_payload["units"]}
+    label_by_entity = {
+        head: tail
+        for head, relation, tail, _ in quads[1:]
+        if relation == "has_name"
+    }
+    label_by_entity[f"Task:{events_payload['task']['task_id']}"] = "红蓝无人作战任务"
+    for event in events_payload["events"]:
+        label_by_entity[f"Event:{event['event_id']}"] = event["event_id"]
+        label_by_entity[f"RedAction:{event['event_id']}"] = event["red_action"]
+        label_by_entity[f"BlueAction:{event['event_id']}"] = event["blue_action"]
+        label_by_entity[f"SimulationResult:{event['event_id']}"] = event["simulation_result"]
     entities = sorted({
         entity
         for head, _, tail, _ in quads[1:]
@@ -278,12 +375,14 @@ def build_temporal_graph(events_payload: dict[str, Any], quads: list[list[str]])
             "candidate_node_count": len(executor_ids | target_ids),
             "executor_candidate_count": len(executor_ids),
             "target_candidate_count": len(target_ids),
+            "state_node_count": sum(1 for entity in entities if entity.startswith("State:")),
+            "action_type_count": sum(1 for entity in entities if entity.startswith("ActionType:")),
         },
         "nodes": [
             {
                 "id": entity,
                 "type": entity_type(entity),
-                "label": entity_label(entity, unit_by_id),
+                "label": entity_label(entity, unit_by_id, label_by_entity),
                 "candidate": entity in executor_ids or entity in target_ids,
                 "candidate_role": "executor" if entity in executor_ids else "target" if entity in target_ids else None,
                 "side": unit_by_id.get(entity.split(":", 1)[-1], {}).get("side") if entity.startswith("ForceUnit:") else None,
@@ -312,7 +411,7 @@ def render_ontology(quads: list[list[str]]) -> str:
         "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
         "",
         "<urn:gentkg:ontology:doc-temporal-operation> a owl:Ontology ;",
-        '  rdfs:label "28s文档驱动作战时序知识图谱"@zh .',
+        '  rdfs:label "项目背景文档驱动作战时序知识图谱"@zh .',
         "",
     ]
     for kind in sorted({entity_type(entity) for entity in entities}):
@@ -342,14 +441,17 @@ def write_quads(quads: list[list[str]], path: Path) -> None:
 
 def build_report(events_payload: dict[str, Any], graph: dict[str, Any]) -> str:
     return "\n".join([
-        "28s文档驱动作战时序知识图谱构建报告",
+        "项目背景文档驱动作战时序知识图谱构建报告",
         f"源文档: {events_payload['metadata']['source_docx']}",
         f"源文档SHA-256: {events_payload['metadata']['source_sha256']}",
         f"事件数: {events_payload['event_count']}",
+        f"状态变化数: {events_payload.get('state_change_count', 0)}",
         f"图谱实体数: {graph['metadata']['entity_count']}",
         f"关系事实数: {graph['metadata']['relation_count']}",
         f"执行候选单位数: {graph['metadata']['executor_candidate_count']}",
         f"目标候选单位数: {graph['metadata']['target_candidate_count']}",
+        f"行动类型数: {graph['metadata'].get('action_type_count', 0)}",
+        f"状态节点数: {graph['metadata'].get('state_node_count', 0)}",
     ]) + "\n"
 
 
@@ -381,8 +483,8 @@ def build_doc_temporal_kg(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="从28s文档构建红蓝无人作战任务阶段时序知识图谱")
-    parser.add_argument("--docx", type=Path, default=DEFAULT_DOCX_PATH, help="28s docx 文档路径")
+    parser = argparse.ArgumentParser(description="从项目背景文档构建红蓝无人作战任务阶段时序知识图谱")
+    parser.add_argument("--docx", type=Path, default=DEFAULT_DOCX_PATH, help="项目背景 docx 文档路径")
     parser.add_argument("--events", type=Path, default=THREAD_EVENTS_PATH)
     parser.add_argument("--quads", type=Path, default=THREAD_QUADS_PATH)
     parser.add_argument("--graph", type=Path, default=THREAD_GRAPH_PATH)

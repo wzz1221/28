@@ -6,7 +6,7 @@
       <img :src="xidianLogo" class="dashboard-header__logo">
       <div>
         <h1>无人作战仿真平台</h1>
-        <p>面向网络场景知识图谱与时序知识图谱构建</p>
+        <p>红蓝无人作战时序知识图谱构建平台</p>
       </div>
       <div v-if="snapshot" class="snapshot-tag">
         <i></i>时序知识图谱构建
@@ -14,10 +14,9 @@
       </div>
     </header>
     <nav class="dashboard-nav">
-      <router-link to="/point1">Point 1 网络场景</router-link>
-      <router-link to="/point2">Point 2 时序图谱</router-link>
+      <router-link to="/point1">静态场景图谱</router-link>
+      <router-link to="/point2">时序知识图谱</router-link>
     </nav>
-    <OnlineControlBar />
     <main class="dashboard-main">
       <router-view v-if="snapshot" />
       <section v-else class="online-empty-state">
@@ -36,15 +35,16 @@
 
 <script>
 import store from '@/data/runtimeStore'
-import OnlineControlBar from '@/components/OnlineControlBar'
 import headBg from '@/assets/headBg.png'
 import xidianLogo from '@/assets/西电新标志2-白色-透明.png'
 
 export default {
   name: 'DashboardLayout',
-  components: { OnlineControlBar },
   data () {
     return { store, headBg, xidianLogo }
+  },
+  mounted () {
+    this.store.initialize()
   },
   computed: {
     snapshot () {

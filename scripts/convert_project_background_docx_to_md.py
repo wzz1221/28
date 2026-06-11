@@ -16,7 +16,7 @@ if str(SRC_ROOT) not in sys.path:
 from perception.scenario.build_doc_scenario_kg import DEFAULT_DOCX_PATH
 
 WORD_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
-DEFAULT_OUTPUT = PROJECT_ROOT / "docs" / "28s-副本.md"
+DEFAULT_OUTPUT = PROJECT_ROOT / "docs" / "项目背景.md"
 
 
 def text_from_element(element: ET.Element) -> str:
@@ -81,7 +81,7 @@ def convert_docx_to_markdown(docx_path: Path, output_path: Path) -> str:
         raise ValueError(f"文档缺少正文: {docx_path}")
 
     lines = [
-        "# 28s 红蓝双方无人作战场景",
+        "# 项目背景：红蓝双方无人作战场景",
         "",
         f"> 来源文档: `{docx_path}`",
         "",
@@ -106,7 +106,7 @@ def convert_docx_to_markdown(docx_path: Path, output_path: Path) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="将28s docx转换为Markdown")
+    parser = argparse.ArgumentParser(description="将项目背景 docx 转换为 Markdown")
     parser.add_argument("--docx", type=Path, default=DEFAULT_DOCX_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
